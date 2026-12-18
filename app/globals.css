@@ -132,11 +132,6 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 }
 .fan-year { font: 500 15px/1 var(--serif); color: rgba(43, 29, 23, .62); }
 .fan-title { font: 500 24px/1.25 var(--serif); letter-spacing: -.02em; }
-.fan-photo img {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
-  border-radius: 18px; mix-blend-mode: multiply;
-}
-
 .contact-bar {
   position: relative; z-index: 5; max-width: 620px; margin: -40px auto 0; padding: 18px;
   border-radius: 22px; background: rgba(255, 250, 246, .92); text-align: left;
@@ -422,20 +417,26 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 .cta { text-align: center; padding: 100px 20px 0; overflow: hidden; }
 .cta p { color: var(--muted); margin-top: 14px; }
 .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
-.fan-small { height: 220px; margin-top: 40px; isolation: isolate; z-index: 0; }
-.fan-small .fan-card {
-  --w: 150px; --h: 196px; top: 30px; animation: none; padding: 16px;
-  transform: translate(calc(var(--i) * 130px), calc(var(--d) * 26px)) rotate(calc(var(--i) * 8deg));
+/* 마무리: 노트에 적는 인물 컷아웃 + 뒤로 펼친 카드 */
+.fan-small { height: 600px; margin-top: 30px; isolation: isolate; z-index: 0; }
+.fan-small .fan-card { top: 120px; animation: none; }
+.fan-small .fan-card:nth-child(1) { --d: 2; z-index: 1; transform: translate(-360px, 90px) rotate(-15deg); }
+.fan-small .fan-card:nth-child(2) { --d: 1; z-index: 2; transform: translate(-200px, 30px) rotate(-6deg); }
+.fan-small .fan-card:nth-child(3) { --d: 1; z-index: 2; --w: 200px; --h: 260px; padding: 20px; transform: translate(200px, 30px) rotate(6deg); }
+.fan-small .fan-card:nth-child(4) { --d: 2; z-index: 1; transform: translate(360px, 90px) rotate(15deg); }
+.fan-person-writing {
+  position: absolute; left: 50%; bottom: 0; z-index: 5; height: 560px; width: auto; max-width: none;
+  transform: translateX(-50%);
+  mask-image: linear-gradient(#000 84%, transparent); -webkit-mask-image: linear-gradient(#000 84%, transparent);
 }
-.fan-small .fan-card:nth-child(3) { --w: 160px; --h: 210px; padding: 8px; }
-.fan-small .fan-title { font-size: 18px; }
 @media (max-width: 760px) {
-  .fan-small { height: 170px; }
-  .fan-small .fan-card { --w: 100px; --h: 132px; padding: 10px;
-    transform: translate(calc(var(--i) * 66px), calc(var(--d) * 18px)) rotate(calc(var(--i) * 8deg)); }
-  .fan-small .fan-card:nth-child(3) { --w: 110px; --h: 144px; padding: 5px; }
-  .fan-small .fan-title { font-size: 13px; }
-  .fan-small .fan-year { font-size: 11px; }
+  .fan-small { height: 420px; }
+  .fan-small .fan-card { top: 80px; }
+  .fan-small .fan-card:nth-child(1) { transform: translate(-150px, 60px) rotate(-15deg); }
+  .fan-small .fan-card:nth-child(2) { transform: translate(-90px, 16px) rotate(-6deg); }
+  .fan-small .fan-card:nth-child(3) { --w: 118px; --h: 160px; padding: 12px; transform: translate(90px, 16px) rotate(6deg); }
+  .fan-small .fan-card:nth-child(4) { transform: translate(150px, 60px) rotate(15deg); }
+  .fan-person-writing { height: 390px; }
 }
 
 /* 푸터 */
