@@ -1,15 +1,9 @@
-import type { Metadata } from "next";
-import "./globals.css";
+import "@/app/globals.css";
 
-export const metadata: Metadata = {
-  title: "김진욱 | 풀스택 개발자",
-  description:
-    "책임감 있게 코드를 쓰는 풀스택 개발자 김진욱의 이력서. React, TypeScript, Flutter, Java, Python 경험과 교육·자격 이력.",
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// 두 언어의 루트 레이아웃이 함께 쓰는 <html> 뼈대
+export default function Document({ lang, children }: { lang: string; children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang={lang}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
@@ -21,6 +15,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
+        <link rel="alternate" hrefLang="ko" href="/" />
+        <link rel="alternate" hrefLang="en-US" href="/en" />
       </head>
       <body>{children}</body>
     </html>

@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { projects } from "@/data/resume";
+import type { Content } from "@/data/content";
 
-type Project = (typeof projects)[number];
+type Project = Content["projects"][number];
+type Ui = Content["ui"];
 
-function ProjectBlock({ p, flip }: { p: Project; flip: boolean }) {
+function ProjectBlock({ p, flip, ui }: { p: Project; flip: boolean; ui: Ui }) {
   const [active, setActive] = useState(0);
   const shot = p.shots[active];
 
@@ -28,13 +29,13 @@ function ProjectBlock({ p, flip }: { p: Project; flip: boolean }) {
             <li key={h}>{h}</li>
           ))}
         </ul>
-        <ul className="project-stack" aria-label="사용 기술">
+        <ul className="project-stack" aria-label={ui.projectStackLabel}>
           {p.stack.map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
         <a className="btn btn-light btn-sm" href={p.github} target="_blank" rel="noreferrer">
-          GitHub 저장소 보기
+          {ui.projectGithub}
         </a>
       </div>
 
@@ -45,9 +46,9 @@ function ProjectBlock({ p, flip }: { p: Project; flip: boolean }) {
             <span />
             <span />
           </div>
-          <img src={shot.src} alt={`${p.name} ${shot.caption} 화면`} width={1280} height={800} />
+          <img src={shot.src} alt={`${p.name} ${shot.caption} ${ui.projectShotAlt}`} width={1280} height={800} />
         </figure>
-        <div className="shot-tabs" role="tablist" aria-label={`${p.name} 화면 고르기`}>
+        <div className="shot-tabs" role="tablist" aria-label={`${p.name}: ${ui.projectShotsLabel}`}>
           {p.shots.map((s, i) => (
             <button
               key={s.src}
@@ -66,11 +67,11 @@ function ProjectBlock({ p, flip }: { p: Project; flip: boolean }) {
   );
 }
 
-export default function Projects() {
+export default function Projects({ projects, ui }: { projects: Content["projects"]; ui: Ui }) {
   return (
     <div className="projects">
       {projects.map((p, i) => (
-        <ProjectBlock key={p.slug} p={p} flip={i % 2 === 1} />
+        <ProjectBlock key={p.slug} p={p} flip={i % 2 === 1} ui={ui} />
       ))}
     </div>
   );

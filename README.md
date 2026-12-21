@@ -7,8 +7,12 @@ npm run dev      # http://localhost:3000
 ```
 
 ## 내용 고치기
-글, 경력, 기술, 자격증, 근무 조건은 전부 `data/resume.ts` 한 파일에 있습니다.
-사진은 `public/profile.jpg` 를 바꾸면 됩니다.
+- 한국어 페이지(`/`): `data/resume.ts`
+- 영어 페이지(`/en`): `data/resume.en.ts`
+
+두 파일은 같은 이름, 같은 모양으로 내보내야 합니다(한쪽에 항목을 추가하면 다른 쪽에도 추가).
+헤더의 언어 선택 메뉴 목록은 `data/content.ts`의 `languages`에 있습니다.
+사진은 `public/` 의 `profile-cutout.webp`(첫 화면), `profile-seated.webp`(중간), `profile-writing.webp`(마무리)를 바꾸면 됩니다.
 
 ## 배포
 ```bash
@@ -18,7 +22,9 @@ npm run build    # out/ 폴더에 정적 사이트 생성
 - GitHub Pages: `out/` 폴더를 올리면 됩니다. (저장소 이름 경로로 올릴 때는 next.config.mjs에 basePath 추가)
 
 ## 구조
-- `app/page.tsx` 페이지 전체 섹션
+- `app/(ko)/`, `app/(en)/en/` 언어별 페이지와 레이아웃 (`<html lang>`이 언어마다 다름)
+- `components/ResumePage.tsx` 두 언어가 함께 쓰는 페이지 본문
+- `components/LangSwitch.tsx` 헤더의 언어 선택 메뉴
 - `app/globals.css` 디자인 토큰과 스타일
 - `components/CardFan.tsx` 히어로의 카드 팬
 - `components/Essays.tsx` 자기소개서 탭 (클라이언트 컴포넌트)

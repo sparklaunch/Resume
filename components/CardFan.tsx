@@ -1,36 +1,28 @@
-import { fanCards, profile } from "@/data/resume";
+import type { Content } from "@/data/content";
 
 // hero: 서 있는 인물 컷아웃 뒤로 파스텔 카드를 펼칩니다.
 // small: 마무리 섹션. 노트에 적고 있는 인물 컷아웃 뒤로 카드를 펼칩니다.
-export default function CardFan({ small = false }: { small?: boolean }) {
-  const cards = fanCards.filter((c) => !("photo" in c));
+export default function CardFan({ c, small = false }: { c: Content; small?: boolean }) {
+  const cards = c.fanCards.filter((card) => !card.photo);
 
   return (
     <div className={small ? "fan fan-small" : "fan fan-hero"}>
-      {cards.map((c, i) => (
-        <div key={i} className={`fan-card tone-${c.tone}`} aria-hidden>
-          {"year" in c && (
-            <>
-              <span className="fan-year">{c.year}</span>
-              <span className="fan-title">{c.title}</span>
-            </>
-          )}
+      {cards.map((card, i) => (
+        <div key={i} className={`fan-card tone-${card.tone}`} aria-hidden>
+          <span className="fan-year">{card.year}</span>
+          <span className="fan-title">{card.title}</span>
         </div>
       ))}
       {small ? (
         <img
           className="fan-person fan-person-writing"
           src="/profile-writing.webp"
-          alt={`의자에 앉아 노트에 메모하는 ${profile.name}`}
+          alt={c.ui.writingAlt}
           width={515}
           height={854}
         />
       ) : (
-        <img
-          className="fan-person hero-person"
-          src="/profile-cutout.webp"
-          alt={`${profile.name} 프로필 사진`}
-        />
+        <img className="fan-person hero-person" src="/profile-cutout.webp" alt={c.ui.heroPhotoAlt} />
       )}
     </div>
   );

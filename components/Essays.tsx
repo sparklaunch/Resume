@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { essays } from "@/data/resume";
+import type { Content } from "@/data/content";
 
-export default function Essays() {
+export default function Essays({ essays, label }: { essays: Content["essays"]; label: string }) {
   const [active, setActive] = useState(0);
   const current = essays[active];
 
   return (
     <div className="essays">
-      <div className="essay-list" role="tablist" aria-label="자기소개서 항목">
+      <div className="essay-list" role="tablist" aria-label={label}>
         {essays.map((e, i) => (
           <button
             key={e.key}

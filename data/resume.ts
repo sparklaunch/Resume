@@ -1,4 +1,5 @@
-// 사이트에 들어가는 모든 내용은 이 파일 하나에서 고치면 됩니다.
+// 한국어 페이지(/)의 모든 내용입니다. 영어 페이지(/en)는 resume.en.ts에서 고칩니다.
+// 두 파일은 같은 이름, 같은 모양으로 내보내야 합니다.
 
 export const profile = {
   name: "김진욱",
@@ -12,14 +13,15 @@ export const profile = {
   location: "서울",
 };
 
-// 히어로 카드 팬. 가운데(photo: true)에 증명사진이 들어갑니다.
-export const fanCards = [
+// 히어로·마무리 섹션의 카드 팬에 쓰는 연도 카드입니다.
+export type FanCard = { year?: string; title?: string; photo?: boolean; tone: string };
+export const fanCards: FanCard[] = [
   { year: "2018", title: "경제학 학사", tone: "peach" },
   { year: "2019", title: "웹디자인", tone: "sky" },
   { photo: true, tone: "blush" },
   { year: "2022", title: "React 개발", tone: "lilac" },
   { year: "2026", title: "AI Agent 풀스택", tone: "apricot" },
-] as const;
+];
 
 // 포트폴리오. 화면 이미지는 public/projects/ 에 있습니다.
 // 커밋 수는 각 저장소의 git 기록(병합 커밋 제외)에서 센 값입니다.
@@ -271,3 +273,54 @@ export const faqs = [
     a: "GitHub(github.com/sparklaunch)에 올려 두었습니다.",
   },
 ];
+
+// 페이지 곳곳의 제목, 버튼, 안내 문구
+export const ui = {
+  htmlLang: "ko",
+  metaTitle: "김진욱 | 풀스택 개발자",
+  metaDescription:
+    "책임감 있게 코드를 쓰는 풀스택 개발자 김진욱의 이력서. React, TypeScript, Flutter, Java, Python 경험과 교육·자격 이력.",
+  nav: [
+    { href: "#projects", label: "프로젝트" },
+    { href: "#career", label: "경력" },
+    { href: "#skills", label: "기술" },
+    { href: "#story", label: "자기소개" },
+    { href: "#education", label: "교육" },
+    { href: "#certificates", label: "자격증" },
+  ],
+  contact: "연락하기",
+  langLabel: "언어 선택",
+  heroPhotoAlt: "김진욱 프로필 사진",
+  contactLabel: "이메일로 이야기를 시작해 주세요",
+  experienceChip: "신입 · 경력 1년 8개월",
+  projectsTitle: "만든 것들",
+  projectsLead: "개인 프로젝트 하나와 팀 프로젝트 둘. 아래 작은 화면을 누르면 크게 볼 수 있습니다.",
+  projectStackLabel: "사용 기술",
+  projectGithub: "GitHub 저장소 보기",
+  projectShotsLabel: "화면 고르기",
+  projectShotAlt: "화면",
+  careerTitle: "일해 온 곳",
+  careerLead: "총 1년 8개월. 원가관리에서 시작해 웹과 앱을 만드는 일로 옮겨 왔습니다.",
+  skillsTitle: "다룰 수 있는 기술",
+  skillsLead: "실무와 교육 과정에서 직접 써 본 것들입니다.",
+  seatedAlt: "태블릿을 들고 의자에 앉아 있는 김진욱",
+  quote: "개발은 하루아침에 결과가 나오지 않는 일이라서, 저는 오래 붙잡고 끝까지 마치는 힘을 가장 믿습니다.",
+  storyTitle: ["경험으로 쓴", "자기소개"],
+  storyLead: "항목을 누르면 전문을 읽을 수 있습니다.",
+  storyTabsLabel: "자기소개서 항목",
+  eduTitle: ["멈추지 않고", "배워 온 기록"],
+  eduLead: "디자인, 데이터, React, Flutter를 거쳐 지금은 AI Agent 풀스택 과정을 듣고 있습니다.",
+  eduCurrent: "수강 중",
+  certTitle: "자격증과 수상",
+  certLead: "자격증 9개, 수상 1회.",
+  faqTitle: "함께 일하기 전에 궁금한 것",
+  faqLead: "희망 근무 조건을 질문과 답으로 정리했습니다.",
+  ctaTitle: "함께 만들 일을 이야기해 주세요",
+  ctaLead: "메일을 주시면 바로 답장드리겠습니다.",
+  ctaMail: "메일 보내기",
+  ctaGithub: "GitHub 보기",
+  writingAlt: "의자에 앉아 노트에 메모하는 김진욱",
+  footerLinks: "바로가기",
+  footerContact: "연락처",
+  footerNote: "2026년 12월 기준 이력입니다.",
+};
