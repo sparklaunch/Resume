@@ -224,7 +224,7 @@ export default function Home() {
           </div>
           <div className="faq">
             {faqs.map((f, i) => (
-              <details key={f.q} open={i === 0}>
+              <details key={f.q} name="faq" open={i === 0}>
                 <summary>{f.q}</summary>
                 <p>{f.a}</p>
               </details>
