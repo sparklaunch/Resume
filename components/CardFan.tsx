@@ -7,12 +7,15 @@ export default function CardFan({ c, small = false }: { c: Content; small?: bool
 
   return (
     <div className={small ? "fan fan-small" : "fan fan-hero"}>
-      {cards.map((card, i) => (
-        <div key={i} className={`fan-card tone-${card.tone}`} aria-hidden>
-          <span className="fan-year">{card.year}</span>
-          <span className="fan-title">{card.title}</span>
-        </div>
-      ))}
+      {/* 히어로의 경력 흐름은 스크린 리더도 읽고, 마무리의 같은 카드는 장식이라 숨깁니다 */}
+      <ol aria-hidden={small || undefined}>
+        {cards.map((card, i) => (
+          <li key={i} className={`fan-card tone-${card.tone}`}>
+            <span className="fan-year">{card.year}</span>{" "}
+            <span className="fan-title">{card.title}</span>
+          </li>
+        ))}
+      </ol>
       {small ? (
         <img
           className="fan-person fan-person-writing"

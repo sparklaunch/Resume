@@ -146,27 +146,27 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
   -webkit-mask-image: linear-gradient(#000 60%, transparent);
 }
 
-.fan { position: relative; height: 360px; margin: 90px auto 0; max-width: 980px; }
+.fan { position: relative; max-width: 980px; margin: 0 auto; isolation: isolate; }
 .fan-card {
   --w: 200px; --h: 260px;
-  position: absolute; left: 50%; top: 40px; width: var(--w); height: var(--h);
+  position: absolute; left: 50%; top: 150px; width: var(--w); height: var(--h);
   margin-left: calc(var(--w) / -2);
   border-radius: 26px; padding: 20px; text-align: left;
   display: flex; flex-direction: column; justify-content: flex-start; gap: 8px;
   border: 1px solid rgba(255, 255, 255, .85);
   box-shadow: 0 30px 50px -28px rgba(91, 52, 33, .55), 0 1px 0 rgba(255,255,255,.8) inset;
-  transform: translate(calc(var(--i) * 170px), calc(var(--d) * 34px)) rotate(calc(var(--i) * 9deg));
   animation: fan-in 1.1s cubic-bezier(.2, .8, .2, 1) both;
   animation-delay: calc(var(--d) * 70ms + 150ms);
 }
-.fan-card:nth-child(1), .fan-card:nth-child(5) { --d: 2; z-index: 1; }
-.fan-card:nth-child(2), .fan-card:nth-child(4) { --d: 1; z-index: 2; }
-.fan-card:nth-child(3) { --d: -0.6; z-index: 3; --w: 220px; --h: 286px; padding: 10px; }
+.fan-card:nth-child(1), .fan-card:nth-child(4) { --d: 2; z-index: 1; }
+.fan-card:nth-child(2), .fan-card:nth-child(3) { --d: 1; z-index: 2; }
+/* 글자는 인물 사진에 가리지 않는 바깥쪽 위 모서리에 둡니다. 바깥 카드를 더 높이 올려 안쪽 카드 위로 글자가 드러나게 합니다. */
+.fan-card:nth-child(n+3) { align-items: flex-end; text-align: right; }
 @keyframes fan-in {
   from { transform: translate(0, 40px) rotate(0deg); opacity: 0; }
   30% { opacity: 1; }
 }
-.fan-year { font: 500 15px/1 var(--serif); color: rgba(43, 29, 23, .62); }
+.fan-year { font: 500 15px/1 var(--serif); color: rgba(43, 29, 23, .78); }
 .fan-title { font: 500 24px/1.25 var(--serif); letter-spacing: -.02em; }
 .contact-bar {
   position: relative; z-index: 5; max-width: 620px; margin: -40px auto 0; padding: 18px;
@@ -184,22 +184,15 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 .hero-intro { max-width: 34em; margin: 22px auto 0; color: var(--muted); font-size: 17px; }
 
 @media (max-width: 760px) {
-  .fan { height: 250px; margin-top: 70px; }
-  .fan-card { --w: 118px; --h: 160px; padding: 12px; border-radius: 18px;
-    transform: translate(calc(var(--i) * 70px), calc(var(--d) * 22px)) rotate(calc(var(--i) * 9deg)); }
-  .fan-card:nth-child(3) { --w: 146px; --h: 190px; padding: 7px; }
-  .fan-title { font-size: 17px; }
-  .fan-year { font-size: 13px; }
   .contact-cta { margin-left: 0; width: 100%; }
 }
 
 /* 히어로: 인물 컷아웃 + 뒤로 펼친 카드 */
-.fan-hero { height: 600px; margin-top: 60px; isolation: isolate; }
-.fan-hero .fan-card { top: 150px; }
-.fan-hero .fan-card:nth-child(1) { --d: 2; transform: translate(-380px, 80px) rotate(-16deg); }
-.fan-hero .fan-card:nth-child(2) { --d: 1; transform: translate(-215px, 20px) rotate(-7deg); }
-.fan-hero .fan-card:nth-child(3) { --d: 1; --w: 200px; --h: 260px; padding: 20px; z-index: 2; transform: translate(215px, 20px) rotate(7deg); }
-.fan-hero .fan-card:nth-child(4) { --d: 2; z-index: 1; transform: translate(380px, 80px) rotate(16deg); }
+.fan-hero { height: 600px; margin-top: 60px; }
+.fan-hero .fan-card:nth-child(1) { transform: translate(-380px, -70px) rotate(-14deg); }
+.fan-hero .fan-card:nth-child(2) { transform: translate(-215px, 20px) rotate(-7deg); }
+.fan-hero .fan-card:nth-child(3) { transform: translate(215px, 20px) rotate(7deg); }
+.fan-hero .fan-card:nth-child(4) { transform: translate(380px, -70px) rotate(14deg); }
 .hero-person {
   position: absolute; left: 50%; bottom: 0; z-index: 5; width: 380px; height: auto;
   transform: translateX(-50%);
@@ -209,16 +202,6 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 }
 @keyframes person-in { from { opacity: 0; transform: translate(-50%, 24px); } }
 .fan-hero + .contact-bar { margin-top: -70px; }
-@media (max-width: 760px) {
-  .fan-hero { height: 400px; margin-top: 50px; }
-  .fan-hero .fan-card { top: 90px; }
-  .fan-hero .fan-card:nth-child(1) { transform: translate(-150px, 56px) rotate(-16deg); }
-  .fan-hero .fan-card:nth-child(2) { transform: translate(-92px, 12px) rotate(-7deg); }
-  .fan-hero .fan-card:nth-child(3) { --w: 118px; --h: 160px; padding: 12px; transform: translate(92px, 12px) rotate(7deg); }
-  .fan-hero .fan-card:nth-child(4) { transform: translate(150px, 56px) rotate(16deg); }
-  .hero-person { width: 250px; }
-  .fan-hero + .contact-bar { margin-top: -50px; }
-}
 
 /* 공통 섹션 */
 .section { max-width: 1180px; margin: 0 auto; padding: 96px 20px; }
@@ -454,25 +437,33 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 .cta p { color: var(--muted); margin-top: 14px; }
 .cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
 /* 마무리: 노트에 적는 인물 컷아웃 + 뒤로 펼친 카드 */
-.fan-small { height: 600px; margin-top: 30px; isolation: isolate; z-index: 0; }
+.fan-small { height: 600px; margin-top: 30px; z-index: 0; }
 .fan-small .fan-card { top: 120px; animation: none; }
-.fan-small .fan-card:nth-child(1) { --d: 2; z-index: 1; transform: translate(-360px, 90px) rotate(-15deg); }
-.fan-small .fan-card:nth-child(2) { --d: 1; z-index: 2; transform: translate(-200px, 30px) rotate(-6deg); }
-.fan-small .fan-card:nth-child(3) { --d: 1; z-index: 2; --w: 200px; --h: 260px; padding: 20px; transform: translate(200px, 30px) rotate(6deg); }
-.fan-small .fan-card:nth-child(4) { --d: 2; z-index: 1; transform: translate(360px, 90px) rotate(15deg); }
+.fan-small .fan-card:nth-child(1) { transform: translate(-360px, -60px) rotate(-14deg); }
+.fan-small .fan-card:nth-child(2) { transform: translate(-225px, 30px) rotate(-6deg); }
+.fan-small .fan-card:nth-child(3) { transform: translate(225px, 30px) rotate(6deg); }
+.fan-small .fan-card:nth-child(4) { transform: translate(360px, -60px) rotate(14deg); }
 .fan-person-writing {
   position: absolute; left: 50%; bottom: 0; z-index: 5; height: 560px; width: auto; max-width: none;
   transform: translateX(-50%);
   mask-image: linear-gradient(#000 84%, transparent); -webkit-mask-image: linear-gradient(#000 84%, transparent);
 }
+
+/* 좁은 화면: 몸통 옆엔 글자가 들어갈 자리가 없어서, 카드를 머리 옆 빈 공간으로 올립니다.
+   화면 밖으로 잘리지 않게 바깥 카드의 글자는 안쪽으로 붙입니다. */
 @media (max-width: 760px) {
-  .fan-small { height: 420px; }
-  .fan-small .fan-card { top: 80px; }
-  .fan-small .fan-card:nth-child(1) { transform: translate(-150px, 60px) rotate(-15deg); }
-  .fan-small .fan-card:nth-child(2) { transform: translate(-90px, 16px) rotate(-6deg); }
-  .fan-small .fan-card:nth-child(3) { --w: 118px; --h: 160px; padding: 12px; transform: translate(90px, 16px) rotate(6deg); }
-  .fan-small .fan-card:nth-child(4) { transform: translate(150px, 60px) rotate(15deg); }
+  .fan { height: 470px; }
+  .fan-hero { margin-top: 80px; }
+  .fan .fan-card { --w: 118px; --h: 160px; top: 0; padding: 12px; border-radius: 18px; }
+  .fan-title { font-size: 14px; }
+  .fan-year { font-size: 13px; }
+  .fan .fan-card:nth-child(1) { transform: translate(-122px, 40px) rotate(-12deg); align-items: flex-end; text-align: right; }
+  .fan .fan-card:nth-child(2) { transform: translate(-82px, 105px) rotate(-6deg); }
+  .fan .fan-card:nth-child(3) { transform: translate(82px, 105px) rotate(6deg); }
+  .fan .fan-card:nth-child(4) { transform: translate(122px, 40px) rotate(12deg); align-items: flex-start; text-align: left; }
+  .hero-person { width: 250px; }
   .fan-person-writing { height: 390px; }
+  .fan-hero + .contact-bar { margin-top: -50px; }
 }
 
 /* 푸터 */
