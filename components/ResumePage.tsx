@@ -1,6 +1,7 @@
 import CardFan from "@/components/CardFan";
 import Essays from "@/components/Essays";
 import LangSwitch from "@/components/LangSwitch";
+import NavMenu from "@/components/NavMenu";
 import Projects from "@/components/Projects";
 import { getContent, type Lang } from "@/data/content";
 
@@ -24,6 +25,7 @@ export default function ResumePage({ lang }: { lang: Lang }) {
               </li>
             ))}
           </ul>
+          <NavMenu current={lang} ui={ui} />
           <LangSwitch current={lang} label={ui.langLabel} />
           <a className="btn btn-dark btn-sm nav-cta" href={`mailto:${profile.email}`}>
             {ui.contact}

@@ -287,6 +287,7 @@ export const ui = {
   ],
   contact: "Get in touch",
   langLabel: "Choose language",
+  menuLabel: "Menu",
   heroPhotoAlt: "Portrait of Jinwook Kim",
   contactLabel: "Start the conversation by email",
   experienceChip: "1 yr 8 mo of experience",

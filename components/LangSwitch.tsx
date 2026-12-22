@@ -1,35 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { languages, type Lang } from "@/data/content";
+import { useDismiss } from "@/components/useDismiss";
 
-// 헤더의 언어 선택 메뉴. 바깥을 누르거나 Esc를 누르면 닫힙니다.
+// 언어 목록. 헤더의 언어 메뉴와, 좁은 화면의 섹션 메뉴 안에서 함께 씁니다.
+export function LangLinks({ current, className, label }: { current: Lang; className: string; label?: string }) {
+  return (
+    <ul className={className} aria-label={label}>
+      {languages.map((l) => (
+        <li key={l.lang}>
+          <a
+            href={l.href}
+            hrefLang={l.hreflang}
+            lang={l.hreflang}
+            aria-current={l.lang === current ? "page" : undefined}
+          >
+            {l.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// 헤더의 언어 선택 메뉴
 export default function LangSwitch({ current, label }: { current: Lang; label: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
+  useDismiss(ref);
   const active = languages.find((l) => l.lang === current)!;
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const onPointer = (e: PointerEvent) => {
-      if (el.open && !el.contains(e.target as Node)) el.open = false;
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && el.open) {
-        el.open = false;
-        el.querySelector("summary")?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", onPointer);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("pointerdown", onPointer);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, []);
-
   return (
-    <details className="lang" ref={ref}>
+    <details className="drop lang" ref={ref}>
       <summary aria-label={`${label}: ${active.label}`}>
         <svg className="lang-globe" viewBox="0 0 20 20" aria-hidden>
           <circle cx="10" cy="10" r="7.5" />
@@ -40,20 +42,7 @@ export default function LangSwitch({ current, label }: { current: Lang; label: s
           <path d="M3 4.5 6 7.5 9 4.5" />
         </svg>
       </summary>
-      <ul className="lang-menu">
-        {languages.map((l) => (
-          <li key={l.lang}>
-            <a
-              href={l.href}
-              hrefLang={l.hreflang}
-              lang={l.hreflang}
-              aria-current={l.lang === current ? "page" : undefined}
-            >
-              {l.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <LangLinks current={current} className="drop-menu" />
     </details>
   );
 }
