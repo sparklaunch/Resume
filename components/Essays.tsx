@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { Content } from "@/data/content";
+import { onTabListKeyDown } from "@/components/tabs";
 
 export default function Essays({ essays, label }: { essays: Content["essays"]; label: string }) {
   const [active, setActive] = useState(0);
@@ -9,13 +10,20 @@ export default function Essays({ essays, label }: { essays: Content["essays"]; l
 
   return (
     <div className="essays">
-      <div className="essay-list" role="tablist" aria-label={label}>
+      <div
+        className="essay-list"
+        role="tablist"
+        aria-label={label}
+        aria-orientation="vertical"
+        onKeyDown={(e) => onTabListKeyDown(e, active, essays.length, setActive)}
+      >
         {essays.map((e, i) => (
           <button
             key={e.key}
             role="tab"
             id={`tab-${e.key}`}
             aria-selected={i === active}
+            tabIndex={i === active ? 0 : -1}
             aria-controls="essay-panel"
             className="essay-tab"
             onClick={() => setActive(i)}
@@ -31,6 +39,7 @@ export default function Essays({ essays, label }: { essays: Content["essays"]; l
         role="tabpanel"
         id="essay-panel"
         aria-labelledby={`tab-${current.key}`}
+        tabIndex={0}
         key={current.key}
       >
         <div className="essay-stat">

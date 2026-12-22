@@ -12,6 +12,9 @@ export default function ResumePage({ lang }: { lang: Lang }) {
 
   return (
     <>
+      <a className="skip-link" href="#top">
+        {ui.skipLabel}
+      </a>
       <header className="nav-wrap">
         <nav className="nav">
           <a href="#top" className="nav-logo">

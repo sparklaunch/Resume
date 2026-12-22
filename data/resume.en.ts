@@ -288,6 +288,7 @@ export const ui = {
   contact: "Get in touch",
   langLabel: "Choose language",
   menuLabel: "Menu",
+  skipLabel: "Skip to content",
   heroPhotoAlt: "Portrait of Jinwook Kim",
   contactLabel: "Start the conversation by email",
   experienceChip: "1 yr 8 mo of experience",

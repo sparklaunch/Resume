@@ -80,6 +80,14 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
 }
 .chip-soft { background: rgba(255, 255, 255, .65); border-color: rgba(255, 255, 255, .9); color: var(--ink); }
 
+/* 키보드 사용자를 위한 본문 바로가기: 포커스를 받을 때만 보입니다 */
+.skip-link {
+  position: fixed; left: 16px; top: 14px; z-index: 50; padding: 12px 18px; border-radius: 999px;
+  background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: none; }
+
 /* 내비게이션 */
 .nav-wrap { position: sticky; top: 14px; z-index: 20; padding: 0 16px; }
 .nav {

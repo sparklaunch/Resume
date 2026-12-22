@@ -1,0 +1,16 @@
+import type { KeyboardEvent } from "react";
+
+const steps: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+
+// 탭 목록의 키보드 조작 (WAI-ARIA 탭 패턴). 화살표는 앞뒤로 돌아가며 이동하고,
+// Home/End는 처음/끝으로 갑니다. 선택한 탭으로 포커스도 옮깁니다. tablist의 onKeyDown에 답니다.
+export function onTabListKeyDown(e: KeyboardEvent<HTMLElement>, active: number, count: number, select: (i: number) => void) {
+  let next: number;
+  if (e.key in steps) next = (active + steps[e.key] + count) % count;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = count - 1;
+  else return;
+  e.preventDefault();
+  select(next);
+  e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
+}

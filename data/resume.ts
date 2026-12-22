@@ -291,6 +291,7 @@ export const ui = {
   contact: "연락하기",
   langLabel: "언어 선택",
   menuLabel: "메뉴",
+  skipLabel: "본문으로 건너뛰기",
   heroPhotoAlt: "김진욱 프로필 사진",
   contactLabel: "이메일로 이야기를 시작해 주세요",
   experienceChip: "신입 · 경력 1년 8개월",
