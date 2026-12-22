@@ -14,11 +14,10 @@ export const profile = {
 };
 
 // 히어로·마무리 섹션의 카드 팬에 쓰는 연도 카드입니다.
-export type FanCard = { year?: string; title?: string; photo?: boolean; tone: string };
+export type FanCard = { year: string; title: string; tone: string };
 export const fanCards: FanCard[] = [
   { year: "2018", title: "경제학 학사", tone: "peach" },
   { year: "2019", title: "웹디자인", tone: "sky" },
-  { photo: true, tone: "blush" },
   { year: "2022", title: "React 개발", tone: "lilac" },
   { year: "2026", title: "AI Agent 풀스택", tone: "apricot" },
 ];

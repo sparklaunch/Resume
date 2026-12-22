@@ -4,7 +4,7 @@
   ink    #2B1D17  짙은 코코아 (본문, 버튼)
   cocoa  #3A2620  교육 섹션 배경
   muted  #76625B  보조 글자 (가장 진한 파스텔 위에서도 4.5:1 이상)
-  파스텔 셋: peach, sky, blush, lilac, apricot (카드 그라데이션)
+  파스텔 셋: peach, sky, blush, lilac, apricot. --이름(밝은 쪽)과 --이름-deep(진한 쪽). 데이터의 tone 값은 .tone-* 클래스(blush 제외)
   글자 역할: ink(제목·강조) / ink-2(본문 보조) / muted(설명) / on-tint(파스텔 위 날짜·소속, 가장 진한 파스텔 위에서도 4.5:1 이상)
             on-ink(짙은 버튼·배지 위) / on-dark, on-dark-muted(짙은 섹션 위)
 */
@@ -21,6 +21,17 @@
   --on-dark: #f7ebe3;
   --on-dark-muted: #c9b2a7;
   --line: #ead9cd;
+  /* 파스텔 셋: 카드 그라데이션의 밝은 쪽 / 진한 쪽 */
+  --peach: #fde6d3;
+  --peach-deep: #f6b38c;
+  --sky: #e2eef8;
+  --sky-deep: #a6c5e3;
+  --blush: #fde4e8;
+  --blush-deep: #eeaebb;
+  --lilac: #eee6f7;
+  --lilac-deep: #c4b3e2;
+  --apricot: #fdeed4;
+  --apricot-deep: #f2bf78;
   --serif: "Noto Serif KR", "Noto Serif CJK KR", "Nanum Myeongjo", Georgia, serif;
   --sans: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
   --radius-lg: 28px;
@@ -57,11 +68,10 @@ h1, h2, h3, .quote-text, .essay-tab-title, .fan-title { text-wrap: balance; }
 p, li, summary { text-wrap: pretty; }
 
 /* 파스텔 톤 */
-.tone-peach   { background: linear-gradient(160deg, #fde6d3 0%, #f6b38c 100%); }
-.tone-sky     { background: linear-gradient(160deg, #e2eef8 0%, #a6c5e3 100%); }
-.tone-blush   { background: linear-gradient(160deg, #fde4e8 0%, #eeaebb 100%); }
-.tone-lilac   { background: linear-gradient(160deg, #eee6f7 0%, #c4b3e2 100%); }
-.tone-apricot { background: linear-gradient(160deg, #fdeed4 0%, #f2bf78 100%); }
+.tone-peach { background: linear-gradient(160deg, var(--peach) 0%, var(--peach-deep) 100%); }
+.tone-sky { background: linear-gradient(160deg, var(--sky) 0%, var(--sky-deep) 100%); }
+.tone-lilac { background: linear-gradient(160deg, var(--lilac) 0%, var(--lilac-deep) 100%); }
+.tone-apricot { background: linear-gradient(160deg, var(--apricot) 0%, var(--apricot-deep) 100%); }
 
 /* 버튼, 칩 */
 .btn {
@@ -103,7 +113,7 @@ p, li, summary { text-wrap: pretty; }
 .nav-cta { flex: none; white-space: nowrap; }
 .nav-mark {
   width: 18px; height: 18px; border-radius: 6px; transform: rotate(-12deg);
-  background: linear-gradient(135deg, #f6b38c, #eeaebb 50%, #a6c5e3);
+  background: linear-gradient(135deg, var(--peach-deep), var(--blush-deep) 50%, var(--sky-deep));
 }
 .nav-links { display: flex; gap: 4px; margin-left: auto; }
 .nav-links a { display: block; padding: 8px 12px; border-radius: 999px; font-size: 14px; color: var(--muted); }
@@ -172,9 +182,9 @@ p, li, summary { text-wrap: pretty; }
 .hero-sky {
   position: absolute; inset: 0 0 auto; height: 640px; z-index: -1;
   background:
-    radial-gradient(40% 55% at 18% 30%, rgba(246, 179, 140, .55), transparent 70%),
-    radial-gradient(38% 50% at 82% 26%, rgba(166, 197, 227, .6), transparent 70%),
-    radial-gradient(45% 50% at 50% 10%, rgba(238, 174, 187, .5), transparent 70%),
+    radial-gradient(40% 55% at 18% 30%, color-mix(in srgb, var(--peach-deep) 55%, transparent), transparent 70%),
+    radial-gradient(38% 50% at 82% 26%, color-mix(in srgb, var(--sky-deep) 60%, transparent), transparent 70%),
+    radial-gradient(45% 50% at 50% 10%, color-mix(in srgb, var(--blush-deep) 50%, transparent), transparent 70%),
     linear-gradient(var(--paper-2), var(--paper));
   mask-image: linear-gradient(#000 60%, transparent);
   -webkit-mask-image: linear-gradient(#000 60%, transparent);
@@ -205,7 +215,7 @@ p, li, summary { text-wrap: pretty; }
 .contact-bar {
   position: relative; z-index: 5; max-width: 620px; margin: -40px auto 0; padding: 18px;
   border-radius: 22px; background: rgba(255, 250, 246, .92); text-align: left;
-  border: 1px solid #fff; box-shadow: var(--shadow), 0 0 0 6px rgba(238, 174, 187, .18);
+  border: 1px solid #fff; box-shadow: var(--shadow), 0 0 0 6px color-mix(in srgb, var(--blush-deep) 18%, transparent);
 }
 .contact-label { font-size: 14px; color: var(--muted); margin: 0 4px 12px; }
 .contact-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -312,9 +322,9 @@ p, li, summary { text-wrap: pretty; }
   border-radius: 20px; padding: 18px; min-height: 150px;
   display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
 }
-.career-card:nth-child(1) .career-visual { background: linear-gradient(160deg, #fde4e8, #f8cbbb); }
-.career-card:nth-child(2) .career-visual { background: linear-gradient(160deg, #e2eef8, #d3dff2); }
-.career-card:nth-child(3) .career-visual { background: linear-gradient(160deg, #fdeed4, #f5dcc2); }
+.career-card:nth-child(1) .career-visual { background: linear-gradient(160deg, var(--blush), #f8cbbb); }
+.career-card:nth-child(2) .career-visual { background: linear-gradient(160deg, var(--sky), #d3dff2); }
+.career-card:nth-child(3) .career-visual { background: linear-gradient(160deg, var(--apricot), #f5dcc2); }
 .career-period { font: 500 22px/1.2 var(--serif); letter-spacing: -.02em; }
 .career-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 @media (max-width: 880px) { .career-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -326,10 +336,10 @@ p, li, summary { text-wrap: pretty; }
   background: var(--card); border: 1px solid var(--line);
   display: flex; flex-direction: column; gap: 28px;
 }
-.skill-0 { grid-column: span 7; background: linear-gradient(150deg, #fffaf6 40%, #fde6d3); }
-.skill-1 { grid-column: span 5; background: linear-gradient(150deg, #fffaf6 40%, #e2eef8); }
-.skill-2 { grid-column: span 5; background: linear-gradient(150deg, #fffaf6 40%, #eee6f7); }
-.skill-3 { grid-column: span 7; background: linear-gradient(150deg, #fffaf6 40%, #fde4e8); }
+.skill-0 { grid-column: span 7; background: linear-gradient(150deg, #fffaf6 40%, var(--peach)); }
+.skill-1 { grid-column: span 5; background: linear-gradient(150deg, #fffaf6 40%, var(--sky)); }
+.skill-2 { grid-column: span 5; background: linear-gradient(150deg, #fffaf6 40%, var(--lilac)); }
+.skill-3 { grid-column: span 7; background: linear-gradient(150deg, #fffaf6 40%, var(--blush)); }
 .skill-head p { font-size: 14px; color: var(--muted); margin-top: 4px; }
 .skill-items { display: flex; flex-wrap: wrap; gap: 8px; }
 .skill-items li {
@@ -346,9 +356,9 @@ p, li, summary { text-wrap: pretty; }
 .quote-figure { position: relative; isolation: isolate; height: 620px; display: flex; justify-content: center; align-items: flex-end; }
 .quote-card { position: absolute; z-index: -1; border-radius: 34px; border: 1px solid rgba(255, 255, 255, .85); }
 .quote-card-a { width: 300px; height: 400px; left: 50%; bottom: 60px; margin-left: -190px; transform: rotate(-9deg);
-  background: linear-gradient(160deg, #fdeed4, #f2bf78); }
+  background: linear-gradient(160deg, var(--apricot), var(--apricot-deep)); }
 .quote-card-b { width: 300px; height: 420px; left: 50%; bottom: 40px; margin-left: -110px; transform: rotate(6deg);
-  background: linear-gradient(160deg, #e2eef8, #a6c5e3); }
+  background: linear-gradient(160deg, var(--sky), var(--sky-deep)); }
 .quote-figure img {
   height: 100%; width: auto; max-width: none;
   mask-image: linear-gradient(#000 88%, transparent); -webkit-mask-image: linear-gradient(#000 88%, transparent);
@@ -417,7 +427,7 @@ p, li, summary { text-wrap: pretty; }
 .edu-org { color: #e2c9bd; font-size: 14px; margin-top: 4px; }
 .edu-desc { color: var(--on-dark-muted); font-size: 15px; margin-top: 8px; max-width: 46em; }
 .edu-current {
-  background: linear-gradient(120deg, #fde6d3, #f3c4c3 55%, #d7d3ec); color: var(--ink);
+  background: linear-gradient(120deg, var(--peach), #f3c4c3 55%, #d7d3ec); color: var(--ink);
   border-color: transparent;
 }
 .edu-current .edu-period, .edu-current .edu-org { color: var(--on-tint); }
@@ -433,7 +443,7 @@ p, li, summary { text-wrap: pretty; }
 }
 .cert-award {
   grid-row: span 3; justify-content: flex-end; min-height: 280px;
-  background: linear-gradient(170deg, #fde4e8 0%, #f6b38c 100%); border-color: transparent;
+  background: linear-gradient(170deg, var(--blush) 0%, var(--peach-deep) 100%); border-color: transparent;
 }
 .cert-award h3 { font: 500 26px/1.3 var(--serif); letter-spacing: -.02em; }
 .cert-award p:last-child { color: var(--ink-2); margin-top: 8px; }

@@ -18,7 +18,6 @@ export const profile = {
 export const fanCards: FanCard[] = [
   { year: "2018", title: "Economics", tone: "peach" },
   { year: "2019", title: "Web design", tone: "sky" },
-  { photo: true, tone: "blush" },
   { year: "2022", title: "React", tone: "lilac" },
   { year: "2026", title: "AI full-stack", tone: "apricot" },
 ];
