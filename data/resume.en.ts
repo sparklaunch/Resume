@@ -5,7 +5,8 @@ import type { FanCard } from "./resume";
 export const profile = {
   name: "Jinwook Kim",
   role: "Full-stack developer",
-  headline: "I'm Jinwook Kim, a full-stack developer\nwho takes ownership of his code",
+  // 좁은 화면에서 이름(Jinwook\u00a0Kim)과 full\u2011stack이 두 줄로 갈라지지 않게 줄바꿈 없는 공백·하이픈을 씁니다
+  headline: "I'm Jinwook\u00a0Kim, a full\u2011stack developer\nwho takes ownership of his code",
   intro:
     "I started out in economics and cost accounting, moved through web design, React, and Flutter, and I'm now training as a full-stack engineer who builds with AI agents.",
   email: "redwoodnatlpark@gmail.com",

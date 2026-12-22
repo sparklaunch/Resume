@@ -52,6 +52,9 @@ h2 {
   letter-spacing: -0.02em;
 }
 h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.4; }
+/* 줄바꿈: 제목은 줄 길이를 고르게, 본문은 마지막 줄에 한 단어만 남지 않게 (지원하지 않는 브라우저는 기본 줄바꿈) */
+h1, h2, h3, .quote-text, .essay-tab-title, .fan-title { text-wrap: balance; }
+p, li, summary { text-wrap: pretty; }
 
 /* 파스텔 톤 */
 .tone-peach   { background: linear-gradient(160deg, #fde6d3 0%, #f6b38c 100%); }
@@ -212,6 +215,8 @@ h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.
   margin: 60px auto 0; white-space: pre-line;
   font: 500 clamp(29px, 5.6vw, 62px)/1.18 var(--serif); letter-spacing: -.035em;
 }
+/* 데이터의 줄바꿈(\n)은 넓은 화면용입니다. 좁은 화면에서는 줄 중간에서 끊기므로 고른 줄바꿈에 맡깁니다. */
+@media (max-width: 760px) { .hero-title { white-space: normal; } }
 .hero-intro { max-width: 34em; margin: 22px auto 0; color: var(--muted); font-size: 17px; }
 
 @media (max-width: 760px) {
