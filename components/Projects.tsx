@@ -53,7 +53,7 @@ function ProjectBlock({ p, flip, ui }: { p: Project; flip: boolean; ui: Ui }) {
             <span />
             <span />
           </div>
-          <img src={shot.src} alt={`${p.name} ${shot.caption} ${ui.projectShotAlt}`} width={1280} height={800} />
+          <img src={shot.src} alt={`${p.name} ${shot.caption} ${ui.projectShotAlt}`} width={1280} height={800} loading="lazy" />
         </figure>
         <div
           className="shot-tabs"
@@ -72,7 +72,7 @@ function ProjectBlock({ p, flip, ui }: { p: Project; flip: boolean; ui: Ui }) {
               className="shot-tab"
               onClick={() => setActive(i)}
             >
-              <img src={s.src} alt="" width={160} height={100} />
+              <img src={s.src} alt="" width={160} height={100} loading="lazy" />
               <span>{s.caption}</span>
             </button>
           ))}

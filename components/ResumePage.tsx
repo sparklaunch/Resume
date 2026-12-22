@@ -127,6 +127,7 @@ export default function ResumePage({ lang }: { lang: Lang }) {
               alt={ui.seatedAlt}
               width={423}
               height={838}
+              loading="lazy"
             />
           </div>
           <div className="quote-body">

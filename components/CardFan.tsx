@@ -23,9 +23,18 @@ export default function CardFan({ c, small = false }: { c: Content; small?: bool
           alt={c.ui.writingAlt}
           width={515}
           height={854}
+          loading="lazy"
         />
       ) : (
-        <img className="fan-person hero-person" src="/profile-cutout.webp" alt={c.ui.heroPhotoAlt} />
+        // 첫 화면에서 가장 큰 요소(LCP)라 먼저 받습니다
+        <img
+          className="fan-person hero-person"
+          src="/profile-cutout.webp"
+          alt={c.ui.heroPhotoAlt}
+          width={760}
+          height={1199}
+          fetchPriority="high"
+        />
       )}
     </div>
   );
