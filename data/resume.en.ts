@@ -80,13 +80,14 @@ export const projects = [
     period: "Dec 7, 2026 – present",
     tone: "lilac",
     summary:
-      "A service for clinical psychologists. They record a Rorschach test, AI suggests the codes, and after review the service produces the structural summary, a draft report, and a Word report file.",
-    contribution: "I've made 146 of the team's 189 commits so far, across the backend, the frontend, and the AI server.",
+      "A service for clinical psychologists. They record a Rorschach test, AI suggests the codes, and after review the service produces the structural summary, a draft report, and report files in Word and Hangul formats.",
+    contribution: "I've made 675 of the team's 894 commits so far, across the backend, the frontend, and the AI server.",
     highlights: [
       "A recording screen where responses are circled right on the inkblot card",
       "AI code suggestions are rechecked against form quality tables and rules, then confirmed by a person",
-      "Automatic structural summary and a draft report you can download as a Word (.docx) file",
-      "Test records stored with AES-256 encryption, plus photo-to-text for paper forms (OCR, in testing)",
+      "Automatic structural summary and a draft report you can download as Word (.docx) or Hangul (.hwpx) files",
+      "Test responses and reports stored with AES-256 encryption, with an audit log and a 30-day trash",
+      "Admin screens for AI accuracy, usage, and cost",
     ],
     stack: ["Next.js 15", "JavaScript", "Spring Boot 4", "Java 21", "FastAPI", "Python", "Claude · OpenAI API", "Apache POI", "H2 · MySQL"],
     github: "https://github.com/sesac-InkSight/InkSight",

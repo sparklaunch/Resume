@@ -81,13 +81,14 @@ export const projects = [
     period: "2026.12.07 – 진행 중",
     tone: "lilac",
     summary:
-      "임상심리사가 로르샤흐 검사를 기록하면 AI가 부호를 제안하고, 검토를 거쳐 구조적 요약과 보고서 초안, Word 결과지까지 만드는 서비스입니다.",
-    contribution: "커밋 146개(팀 전체 189개)로 백엔드, 프론트엔드, AI 서버를 함께 만들고 있습니다.",
+      "임상심리사가 로르샤흐 검사를 기록하면 AI가 부호를 제안하고, 검토를 거쳐 구조적 요약과 보고서 초안, Word·한글 결과지까지 만드는 서비스입니다.",
+    contribution: "커밋 675개(팀 전체 894개)로 백엔드, 프론트엔드, AI 서버를 함께 만들고 있습니다.",
     highlights: [
       "카드 그림 위에 반응 영역을 원으로 표시하는 검사 기록 화면",
       "AI 부호 제안을 형태질 표와 규칙으로 다시 확인하고 사람이 확정",
-      "구조적 요약 자동 계산과 보고서 초안 Word(.docx) 내려받기",
-      "검사 기록 AES-256 암호화 저장, 검사지 사진 읽기(OCR, 시험 중)",
+      "구조적 요약 자동 계산, 보고서 초안 작성과 Word(.docx)·한글(.hwpx) 내려받기",
+      "검사 반응·보고서 AES-256 암호화 저장, 감사 기록과 휴지통(30일 보관)",
+      "관리자 화면에서 AI 정확도와 사용량·비용 확인",
     ],
     stack: ["Next.js 15", "JavaScript", "Spring Boot 4", "Java 21", "FastAPI", "Python", "Claude · OpenAI API", "Apache POI", "H2 · MySQL"],
     github: "https://github.com/sesac-InkSight/InkSight",
