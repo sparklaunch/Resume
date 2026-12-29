@@ -452,6 +452,8 @@ p, li, summary { text-wrap: pretty; }
 .faq-stack { display: grid; }
 .faq-stack > * { grid-area: 1 / 1; align-self: start; }
 .faq-ghost { visibility: hidden; }
+.faq-answers { display: grid; }
+.faq-answers > p { grid-area: 1 / 1; }
 .faq { display: grid; gap: 10px; }
 .faq details {
   border-radius: 18px; background: var(--card); border: 1px solid var(--line);

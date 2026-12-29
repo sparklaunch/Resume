@@ -220,17 +220,21 @@ export default function ResumePage({ lang }: { lang: Lang }) {
                 </details>
               ))}
             </div>
-            {/* 항목을 하나씩 펼친 보이지 않는 복사본을 겹쳐, 가장 긴 상태의 높이를 확보합니다. 아래 섹션이 움직이지 않게 합니다. */}
-            {c.faqs.map((tallest) => (
-              <div key={tallest.q} className="faq faq-ghost" aria-hidden>
-                {c.faqs.map((f) => (
-                  <details key={f.q} open={f === tallest}>
-                    <summary>{f.q}</summary>
-                    <p>{f.a}</p>
-                  </details>
-                ))}
-              </div>
-            ))}
+            {/* 보이지 않는 복사본: 닫힌 목록 + 모든 답을 한 칸에 겹친 것. 가장 긴 답을 펼친 높이를 확보해 아래 섹션이 움직이지 않게 합니다. */}
+            <div className="faq faq-ghost" aria-hidden>
+              {c.faqs.map((f, i) => (
+                <details key={f.q} open={i === 0}>
+                  <summary>{f.q}</summary>
+                  {i === 0 && (
+                    <div className="faq-answers">
+                      {c.faqs.map((x) => (
+                        <p key={x.q}>{x.a}</p>
+                      ))}
+                    </div>
+                  )}
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 
