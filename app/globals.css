@@ -233,12 +233,12 @@ p, li, summary { text-wrap: pretty; }
   .contact-cta { margin-left: 0; width: 100%; }
 }
 
-/* 히어로: 인물 컷아웃 + 뒤로 원호(가운데가 높음)를 그리며 펼친 카드 */
+/* 히어로: 인물 컷아웃 + 카드. 카드의 원호(가운데가 높음) 배치는 마무리 섹션도 함께 씁니다. */
 .fan-hero { height: 600px; margin-top: 60px; }
-.fan-hero .fan-card:nth-child(1) { transform: translate(-380px, 95px) rotate(-24deg); }
-.fan-hero .fan-card:nth-child(2) { transform: translate(-212px, 35px) rotate(-12deg); }
-.fan-hero .fan-card:nth-child(3) { transform: translate(212px, 35px) rotate(12deg); }
-.fan-hero .fan-card:nth-child(4) { transform: translate(380px, 95px) rotate(24deg); }
+.fan .fan-card:nth-child(1) { transform: translate(-380px, 95px) rotate(-24deg); }
+.fan .fan-card:nth-child(2) { transform: translate(-212px, 35px) rotate(-12deg); }
+.fan .fan-card:nth-child(3) { transform: translate(212px, 35px) rotate(12deg); }
+.fan .fan-card:nth-child(4) { transform: translate(380px, 95px) rotate(24deg); }
 .hero-person {
   position: absolute; left: 50%; bottom: 0; z-index: 5; width: 380px; height: auto;
   transform: translateX(-50%);
@@ -478,34 +478,25 @@ p, li, summary { text-wrap: pretty; }
 /* 마무리: 노트에 적는 인물 컷아웃 + 뒤로 펼친 카드 */
 .fan-small { height: 600px; margin-top: 30px; z-index: 0; }
 .fan-small .fan-card { top: 120px; animation: none; }
-.fan-small .fan-card:nth-child(1) { transform: translate(-360px, -60px) rotate(-14deg); }
-.fan-small .fan-card:nth-child(2) { transform: translate(-225px, 30px) rotate(-6deg); }
-.fan-small .fan-card:nth-child(3) { transform: translate(225px, 30px) rotate(6deg); }
-.fan-small .fan-card:nth-child(4) { transform: translate(360px, -60px) rotate(14deg); }
 .fan-person-writing {
   position: absolute; left: 50%; bottom: 0; z-index: 5; height: 560px; width: auto; max-width: none;
   transform: translateX(-50%);
   mask-image: linear-gradient(#000 84%, transparent); -webkit-mask-image: linear-gradient(#000 84%, transparent);
 }
 
-/* 좁은 화면: 몸통 옆엔 글자가 들어갈 자리가 없어서, 카드를 머리 옆 빈 공간으로 올립니다.
-   화면 밖으로 잘리지 않게 바깥 카드의 글자는 안쪽으로 붙입니다. */
+/* 좁은 화면: 몸통 옆엔 글자가 들어갈 자리가 없어서, 카드를 머리 옆 빈 공간으로 올립니다. */
 @media (max-width: 760px) {
   .fan { height: 470px; }
   .fan-hero { margin-top: 80px; }
   .fan .fan-card { --w: 118px; --h: 160px; top: 0; padding: 12px; border-radius: 18px; }
   .fan-title { font-size: 14px; }
   .fan-year { font-size: 13px; }
-  .fan .fan-card:nth-child(1) { transform: translate(-122px, 40px) rotate(-12deg); align-items: flex-end; text-align: right; }
-  .fan .fan-card:nth-child(2) { transform: translate(-88px, 105px) rotate(-6deg); }
-  .fan .fan-card:nth-child(3) { transform: translate(88px, 105px) rotate(6deg); }
-  .fan .fan-card:nth-child(4) { transform: translate(122px, 40px) rotate(12deg); align-items: flex-start; text-align: left; }
-  .fan.fan-hero .fan-card:nth-child(1) { transform: translate(-98px, 152px) rotate(-24deg); align-items: flex-start; text-align: left; }
-  .fan.fan-hero .fan-card:nth-child(2) { transform: translate(-80px, 0) rotate(-13deg); }
-  .fan.fan-hero .fan-card:nth-child(3) { transform: translate(80px, 0) rotate(13deg); }
-  .fan.fan-hero .fan-card:nth-child(4) { transform: translate(98px, 152px) rotate(24deg); align-items: flex-end; text-align: right; }
+  .fan .fan-card:nth-child(1) { transform: translate(-98px, 152px) rotate(-24deg); }
+  .fan .fan-card:nth-child(2) { transform: translate(-80px, 0) rotate(-13deg); }
+  .fan .fan-card:nth-child(3) { transform: translate(80px, 0) rotate(13deg); }
+  .fan .fan-card:nth-child(4) { transform: translate(98px, 152px) rotate(24deg); }
   .hero-person { width: 250px; }
-  .fan-person-writing { height: 390px; }
+  .fan-person-writing { height: 390px; left: calc(50% + 28px); } /* 왼쪽 카드 제목이 가려지지 않게 오른쪽으로 옮깁니다 */
   .fan-hero + .contact-bar { margin-top: -50px; }
 }
 
