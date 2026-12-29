@@ -6,7 +6,6 @@ import { onTabListKeyDown } from "@/components/tabs";
 
 export default function Essays({ essays, label }: { essays: Content["essays"]; label: string }) {
   const [active, setActive] = useState(0);
-  const current = essays[active];
 
   return (
     <div className="essays">
@@ -24,7 +23,7 @@ export default function Essays({ essays, label }: { essays: Content["essays"]; l
             id={`tab-${e.key}`}
             aria-selected={i === active}
             tabIndex={i === active ? 0 : -1}
-            aria-controls="essay-panel"
+            aria-controls={`panel-${e.key}`}
             className="essay-tab"
             onClick={() => setActive(i)}
           >
@@ -34,19 +33,25 @@ export default function Essays({ essays, label }: { essays: Content["essays"]; l
         ))}
       </div>
 
-      <div
-        className={`essay-panel tone-${current.tone}`}
-        role="tabpanel"
-        id="essay-panel"
-        aria-labelledby={`tab-${current.key}`}
-        tabIndex={0}
-        key={current.key}
-      >
-        <div className="essay-stat">
-          <strong>{current.stat}</strong>
-          <span>{current.statNote}</span>
-        </div>
-        <p className="essay-body">{current.body}</p>
+      {/* 모든 패널을 한 칸에 겹쳐 두어, 탭을 바꿔도 가장 긴 글의 높이가 유지되고 아래 섹션이 움직이지 않습니다 */}
+      <div className="essay-panels">
+        {essays.map((e, i) => (
+          <div
+            key={e.key}
+            className={`essay-panel tone-${e.tone}`}
+            role="tabpanel"
+            id={`panel-${e.key}`}
+            aria-labelledby={`tab-${e.key}`}
+            tabIndex={0}
+            data-active={i === active || undefined}
+          >
+            <div className="essay-stat">
+              <strong>{e.stat}</strong>
+              <span>{e.statNote}</span>
+            </div>
+            <p className="essay-body">{e.body}</p>
+          </div>
+        ))}
       </div>
     </div>
   );

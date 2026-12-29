@@ -390,10 +390,12 @@ p, li, summary { text-wrap: pretty; }
 .essay-tab-title { font: 500 18px/1.4 var(--serif); }
 .essay-tab[aria-selected="true"] { background: var(--ink); color: var(--on-ink); }
 .essay-tab[aria-selected="true"] .essay-tab-name { color: #d9c3b8; }
+.essay-panels { display: grid; }
 .essay-panel {
+  grid-area: 1 / 1; visibility: hidden;
   border-radius: 22px; padding: 30px; display: flex; flex-direction: column; gap: 24px;
-  animation: panel-in .35s ease both;
 }
+.essay-panel[data-active] { visibility: visible; animation: panel-in .35s ease both; }
 @keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
 .essay-stat {
   display: grid; gap: 4px; padding: 20px 22px; border-radius: 18px;
