@@ -489,6 +489,19 @@ p, li, summary { text-wrap: pretty; }
   mask-image: linear-gradient(#000 84%, transparent); -webkit-mask-image: linear-gradient(#000 84%, transparent);
 }
 
+/* 태블릿 폭: 원호가 화면 밖으로 나가지 않게 카드를 줄이고, 가로 위치를 화면 폭에 맞춥니다 */
+@media (min-width: 761px) and (max-width: 1060px) {
+  .fan .fan-card { --w: 160px; --h: 210px; padding: 16px; border-radius: 22px; }
+  .fan-title { font-size: 18px; }
+  .fan-year { font-size: 14px; }
+  .fan .fan-card:nth-child(1) { transform: translate(max(-380px, 120px - 50vw), 145px) rotate(-24deg); }
+  .fan .fan-card:nth-child(2) { transform: translate(max(-212px, 230px - 50vw), 85px) rotate(-12deg); }
+  .fan .fan-card:nth-child(3) { transform: translate(min(212px, 50vw - 230px), 85px) rotate(12deg); }
+  .fan .fan-card:nth-child(4) { transform: translate(min(380px, 50vw - 120px), 145px) rotate(24deg); }
+  .hero-person { width: 320px; }
+  .fan-person-writing { height: 500px; }
+}
+
 /* 좁은 화면: 몸통 옆엔 글자가 들어갈 자리가 없어서, 카드를 머리 옆 빈 공간으로 올립니다. */
 @media (max-width: 760px) {
   .fan { height: 470px; }
