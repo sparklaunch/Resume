@@ -15,7 +15,8 @@
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        waiting.get(target).play();
+        const animation = waiting.get(target);
+        if (animation.playState === "paused") animation.play(); // 포커스나 인쇄로 이미 끝낸 것은 다시 재생하지 않습니다
       }
     },
     { rootMargin: "0px 0px -15% 0px" },
@@ -30,5 +31,7 @@
     waiting.set(target, animation);
     observer.observe(target);
   }
+  // 키보드 포커스가 아직 나타나지 않은 영역에 들어가면 바로 보여 줍니다
+  addEventListener("focusin", (event) => waiting.forEach((animation, target) => target.contains(event.target) && animation.finish()));
   addEventListener("beforeprint", () => waiting.forEach((animation) => animation.finish()));
 })();

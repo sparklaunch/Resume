@@ -16,7 +16,7 @@ export default function ResumePage({ language }: { language: Language }) {
         {interfaceText.skipLabel}
       </a>
       <header className="navigation-wrap">
-        <nav className="navigation">
+        <nav className="navigation" aria-label={interfaceText.menuLabel}>
           <a href="#top" className="navigation-logo">
             <span className="navigation-mark" aria-hidden />
             {profile.name}
@@ -36,7 +36,7 @@ export default function ResumePage({ language }: { language: Language }) {
         </nav>
       </header>
 
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         {/* 히어로 */}
         <section className="hero">
           <div className="hero-sky" aria-hidden />

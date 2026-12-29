@@ -35,7 +35,7 @@ function ProjectBlock({ project, flip, interfaceText }: { project: Project; flip
             <li key={technology}>{technology}</li>
           ))}
         </ul>
-        <a className="button button-light button-small" href={project.github} target="_blank" rel="noreferrer">
+        <a className="button button-light button-small" href={project.github} target="_blank" rel="noreferrer" aria-label={`${project.name} ${interfaceText.projectGithub}`}>
           {interfaceText.projectGithub}
         </a>
       </div>
