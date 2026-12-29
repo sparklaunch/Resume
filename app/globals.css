@@ -354,11 +354,6 @@ p, li, summary { text-wrap: pretty; }
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center;
 }
 .quote-figure { position: relative; isolation: isolate; height: 620px; display: flex; justify-content: center; align-items: flex-end; }
-.quote-card { position: absolute; z-index: -1; border-radius: 34px; border: 1px solid rgba(255, 255, 255, .85); }
-.quote-card-a { width: 300px; height: 400px; left: 50%; bottom: 60px; margin-left: -190px; transform: rotate(-9deg);
-  background: linear-gradient(160deg, var(--apricot), var(--apricot-deep)); }
-.quote-card-b { width: 300px; height: 420px; left: 50%; bottom: 40px; margin-left: -110px; transform: rotate(6deg);
-  background: linear-gradient(160deg, var(--sky), var(--sky-deep)); }
 .quote-figure img {
   height: 100%; width: auto; max-width: none;
   mask-image: linear-gradient(#000 88%, transparent); -webkit-mask-image: linear-gradient(#000 88%, transparent);
@@ -374,8 +369,6 @@ p, li, summary { text-wrap: pretty; }
 @media (max-width: 860px) {
   .quote { grid-template-columns: minmax(0, 1fr); gap: 28px; text-align: center; padding-top: 20px; }
   .quote-figure { height: 460px; }
-  .quote-card-a { width: 220px; height: 290px; margin-left: -140px; }
-  .quote-card-b { width: 220px; height: 300px; margin-left: -80px; }
   .quote-text { margin: 0 auto; }
   .quote-values { justify-content: center; }
 }

@@ -120,8 +120,6 @@ export default function ResumePage({ lang }: { lang: Lang }) {
         {/* 가치 문장 */}
         <section className="quote">
           <div className="quote-figure">
-            <span className="quote-card quote-card-a" aria-hidden />
-            <span className="quote-card quote-card-b" aria-hidden />
             <img
               src="/profile-seated.webp"
               alt={ui.seatedAlt}
