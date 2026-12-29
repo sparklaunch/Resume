@@ -19,7 +19,8 @@ npm run dev      # http://localhost:3000
 npm run build    # out/ 폴더에 정적 사이트 생성
 ```
 - Vercel: 저장소를 연결하면 그대로 배포됩니다.
-- GitHub Pages: `out/` 폴더를 올리면 됩니다. (저장소 이름 경로로 올릴 때는 next.config.mjs에 basePath 추가)
+- GitHub Pages: 도메인 루트(`사용자이름.github.io` 저장소나 커스텀 도메인)에만 `out/` 폴더를 올리세요.
+  저장소 이름 경로(`사용자이름.github.io/저장소이름`)는 지원하지 않습니다. `basePath`를 넣어도 사진과 언어 링크에는 붙지 않아 깨집니다.
 
 ## 구조
 - `app/(ko)/`, `app/(en)/en/` 언어별 페이지와 레이아웃 (`<html lang>`이 언어마다 다름)
