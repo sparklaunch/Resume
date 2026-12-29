@@ -81,7 +81,7 @@ export const projects = [
     tone: "lilac",
     summary:
       "A service for clinical psychologists. They record a Rorschach test, AI suggests the codes, and after review the service produces the structural summary, a draft report, and report files in Word and Hangul formats.",
-    contribution: "I've made 675 of the team's 894 commits so far, across the backend, the frontend, and the AI server.",
+    contribution: "I've made 533 of the team's 681 commits so far, across the backend, the frontend, and the AI server.",
     highlights: [
       "A recording screen where responses are circled right on the inkblot card",
       "AI code suggestions are rechecked against form quality tables and rules, then confirmed by a person",

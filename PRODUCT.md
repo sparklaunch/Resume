@@ -14,7 +14,7 @@ web
 This is Jinwook Kim's personal resume website. It presents a full-stack developer who is looking for backend, frontend, web, or app developer roles (full-time, contract, freelance, or internship, anywhere in Seoul). Success means a recruiter quickly understands who he is and what he has built, and then emails him or opens his GitHub.
 
 ## Positioning
-He is a developer who builds real products with AI in the loop. In InkSight, AI suggests Rorschach codes, the codes are rechecked against form-quality tables and rules, and a person confirms them. He is currently training in a full-stack program built around AI agents. Supporting evidence: he led his team projects by commit share (95 of 137, 146 of 189) across the frontend, the backend, and the AI server.
+He is a developer who builds real products with AI in the loop. In InkSight, AI suggests Rorschach codes, the codes are rechecked against form-quality tables and rules, and a person confirms them. He is currently training in a full-stack program built around AI agents. Supporting evidence: he led his team projects by commit share (95 of 137, 533 of 681) across the frontend, the backend, and the AI server.
 
 ## Operating Context
 - A recruiter skims the page while screening applicants. The likely next steps are emailing him (the main call to action) or opening GitHub.
