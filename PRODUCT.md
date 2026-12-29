@@ -31,7 +31,7 @@ He is a developer who builds real products with AI in the loop. In InkSight, AI 
 - Voice: plain, sincere, first person. It is modest and lets facts and numbers carry the argument.
 
 ## Evidence on Hand
-- Photos: `public/profile-cutout.webp` (hero), `public/profile-seated.webp` (middle of the page), `public/profile-writing.webp` (closing section), `public/profile.jpg`.
+- Photos: `public/profile-cutout.webp` (hero), `public/profile-seated.webp` (middle of the page), `public/profile-writing.webp` (closing section).
 - Project screenshots: `public/projects/` (El Camino, Gachi-itda, InkSight; three each).
 - Commit counts come from each repository's git history, excluding merge commits.
 - There are no testimonials, references, or employer quotes. Do not fabricate them.
