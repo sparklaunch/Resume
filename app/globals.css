@@ -450,6 +450,9 @@ p, li, summary { text-wrap: pretty; }
 @media (max-width: 560px) { .cert-grid { grid-template-columns: minmax(0, 1fr); } .cert-award { grid-row: auto; min-height: 220px; } }
 
 /* 질문과 답 */
+.faq-stack { display: grid; }
+.faq-stack > * { grid-area: 1 / 1; align-self: start; }
+.faq-ghost { visibility: hidden; }
 .faq { display: grid; gap: 10px; }
 .faq details {
   border-radius: 18px; background: var(--card); border: 1px solid var(--line);

@@ -211,12 +211,25 @@ export default function ResumePage({ lang }: { lang: Lang }) {
             <h2>{ui.faqTitle}</h2>
             <p>{ui.faqLead}</p>
           </div>
-          <div className="faq">
-            {c.faqs.map((f, i) => (
-              <details key={f.q} name="faq" open={i === 0}>
-                <summary>{f.q}</summary>
-                <p>{f.a}</p>
-              </details>
+          <div className="faq-stack">
+            <div className="faq">
+              {c.faqs.map((f, i) => (
+                <details key={f.q} name="faq" open={i === 0}>
+                  <summary>{f.q}</summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
+            </div>
+            {/* 항목을 하나씩 펼친 보이지 않는 복사본을 겹쳐, 가장 긴 상태의 높이를 확보합니다. 아래 섹션이 움직이지 않게 합니다. */}
+            {c.faqs.map((tallest) => (
+              <div key={tallest.q} className="faq faq-ghost" aria-hidden>
+                {c.faqs.map((f) => (
+                  <details key={f.q} open={f === tallest}>
+                    <summary>{f.q}</summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
             ))}
           </div>
         </section>
