@@ -5,47 +5,47 @@ import type { Content } from "@/data/content";
 import { onTabListKeyDown } from "@/components/tabs";
 
 type Project = Content["projects"][number];
-type Ui = Content["ui"];
+type InterfaceText = Content["interfaceText"];
 
-function ProjectBlock({ p, flip, ui }: { p: Project; flip: boolean; ui: Ui }) {
+function ProjectBlock({ project, flip, interfaceText }: { project: Project; flip: boolean; interfaceText: InterfaceText }) {
   const [active, setActive] = useState(0);
-  const shot = p.shots[active];
+  const screenshot = project.screenshots[active];
 
   return (
-    <article className={`project${flip ? " project-flip" : ""}`} id={`project-${p.slug}`}>
+    <article className={`project${flip ? " project-flip" : ""}`} id={`project-${project.slug}`}>
       <div className="project-text">
         <p className="project-kind">
-          <span className={`project-dot tone-${p.tone}`} aria-hidden />
-          {p.kind}
+          <span className={`project-dot tone-${project.tone}`} aria-hidden />
+          {project.kind}
         </p>
         <h3 className="project-name">
-          {p.name}
-          <span>{p.nameKo}</span>
+          {project.name}
+          <span>{project.subtitle}</span>
         </h3>
-        <p className="project-period">{p.period}</p>
-        <p className="project-summary">{p.summary}</p>
-        <p className="project-role">{p.contribution}</p>
+        <p className="project-period">{project.period}</p>
+        <p className="project-summary">{project.summary}</p>
+        <p className="project-role">{project.contribution}</p>
         <ul className="project-points">
-          {p.highlights.map((h) => (
-            <li key={h}>{h}</li>
+          {project.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
           ))}
         </ul>
-        <ul className="project-stack" aria-label={ui.projectStackLabel}>
-          {p.stack.map((s) => (
-            <li key={s}>{s}</li>
+        <ul className="project-stack" aria-label={interfaceText.projectStackLabel}>
+          {project.stack.map((technology) => (
+            <li key={technology}>{technology}</li>
           ))}
         </ul>
-        <a className="btn btn-light btn-sm" href={p.github} target="_blank" rel="noreferrer">
-          {ui.projectGithub}
+        <a className="button button-light button-small" href={project.github} target="_blank" rel="noreferrer">
+          {interfaceText.projectGithub}
         </a>
       </div>
 
-      <div className={`project-media tone-${p.tone}`}>
+      <div className={`project-media tone-${project.tone}`}>
         <figure
           className="browser"
           role="tabpanel"
-          id={`shots-${p.slug}`}
-          aria-labelledby={`shot-${p.slug}-${active}`}
+          id={`screenshots-${project.slug}`}
+          aria-labelledby={`screenshot-${project.slug}-${active}`}
           tabIndex={0}
         >
           <div className="browser-bar" aria-hidden>
@@ -53,27 +53,27 @@ function ProjectBlock({ p, flip, ui }: { p: Project; flip: boolean; ui: Ui }) {
             <span />
             <span />
           </div>
-          <img src={shot.src} alt={`${p.name} ${shot.caption} ${ui.projectShotAlt}`} width={1280} height={800} loading="lazy" />
+          <img src={screenshot.src} alt={`${project.name} ${screenshot.caption} ${interfaceText.projectScreenshotAlt}`} width={1280} height={800} loading="lazy" />
         </figure>
         <div
-          className="shot-tabs"
+          className="screenshot-tabs"
           role="tablist"
-          aria-label={`${p.name}: ${ui.projectShotsLabel}`}
-          onKeyDown={(e) => onTabListKeyDown(e, active, p.shots.length, setActive)}
+          aria-label={`${project.name}: ${interfaceText.projectScreenshotsLabel}`}
+          onKeyDown={(event) => onTabListKeyDown(event, active, project.screenshots.length, setActive)}
         >
-          {p.shots.map((s, i) => (
+          {project.screenshots.map((item, index) => (
             <button
-              key={s.src}
+              key={item.src}
               role="tab"
-              id={`shot-${p.slug}-${i}`}
-              aria-selected={i === active}
-              aria-controls={`shots-${p.slug}`}
-              tabIndex={i === active ? 0 : -1}
-              className="shot-tab"
-              onClick={() => setActive(i)}
+              id={`screenshot-${project.slug}-${index}`}
+              aria-selected={index === active}
+              aria-controls={`screenshots-${project.slug}`}
+              tabIndex={index === active ? 0 : -1}
+              className="screenshot-tab"
+              onClick={() => setActive(index)}
             >
-              <img src={s.src} alt="" width={160} height={100} loading="lazy" />
-              <span>{s.caption}</span>
+              <img src={item.src} alt="" width={160} height={100} loading="lazy" />
+              <span>{item.caption}</span>
             </button>
           ))}
         </div>
@@ -82,11 +82,11 @@ function ProjectBlock({ p, flip, ui }: { p: Project; flip: boolean; ui: Ui }) {
   );
 }
 
-export default function Projects({ projects, ui }: { projects: Content["projects"]; ui: Ui }) {
+export default function Projects({ projects, interfaceText }: { projects: Content["projects"]; interfaceText: InterfaceText }) {
   return (
     <div className="projects">
-      {projects.map((p, i) => (
-        <ProjectBlock key={p.slug} p={p} flip={i % 2 === 1} ui={ui} />
+      {projects.map((project, index) => (
+        <ProjectBlock key={project.slug} project={project} flip={index % 2 === 1} interfaceText={interfaceText} />
       ))}
     </div>
   );

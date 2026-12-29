@@ -11,13 +11,13 @@
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node; (node = walker.nextNode()); ) {
-    const el = node.parentElement;
-    if (!node.data.trim() || el.closest("script, style, .faq-ghost")) continue;
+    const element = node.parentElement;
+    if (!node.data.trim() || element.closest("script, style, .questions-ghost")) continue;
     const range = new Range();
     range.selectNodeContents(node);
     untyped.add(range);
-    if (!byElement.has(el)) byElement.set(el, []);
-    byElement.get(el).push({ node, range });
+    if (!byElement.has(element)) byElement.set(element, []);
+    byElement.get(element).push({ node, range });
   }
 
   // 화면에 들어온 글은 동시에, 각자 처음부터 끝까지 한 자씩 채웁니다
@@ -44,5 +44,5 @@
     }
     if (idle && active.size) requestAnimationFrame(type);
   });
-  byElement.forEach((_, el) => observer.observe(el));
+  byElement.forEach((_, element) => observer.observe(element));
 })();

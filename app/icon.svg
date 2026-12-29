@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- 헤더 로고 마크(.nav-mark)와 같은 모양: 기울인 둥근 사각형, peach → blush → sky -->
+  <!-- 헤더 로고 마크(.navigation-mark)와 같은 모양: 기울인 둥근 사각형, peach → blush → sky -->
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f6b38c" />

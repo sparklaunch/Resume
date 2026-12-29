@@ -28,7 +28,7 @@ export const projects = [
   {
     slug: "el-camino",
     name: "El Camino",
-    nameKo: "엘 까미노",
+    subtitle: "엘 까미노",
     kind: "개인 프로젝트",
     period: "2026.09.29 – 2026.10.01",
     tone: "apricot",
@@ -43,7 +43,7 @@ export const projects = [
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "TanStack Query", "Zustand", "CSS Modules", "json-server"],
     github: "https://github.com/sparklaunch/El-Camino",
-    shots: [
+    screenshots: [
       { src: "/projects/el-camino-2.webp", caption: "메뉴판과 주문 내역" },
       { src: "/projects/el-camino-3.webp", caption: "메뉴 상세 창" },
       { src: "/projects/el-camino-1.webp", caption: "언어와 주문 방식 선택" },
@@ -52,7 +52,7 @@ export const projects = [
   {
     slug: "gachi",
     name: "가치잇다",
-    nameKo: "Charity Auction",
+    subtitle: "Charity Auction",
     kind: "팀 프로젝트 · 4명",
     period: "2026.11.10 – 2026.11.26",
     tone: "sky",
@@ -67,7 +67,7 @@ export const projects = [
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Spring Boot 4", "Java 21", "Spring Security · JWT", "JPA · QueryDSL", "Flyway", "MySQL"],
     github: "https://github.com/SeSAC-Charity-Auction/Charity-Auction",
-    shots: [
+    screenshots: [
       { src: "/projects/gachi-1.webp", caption: "경매 물품 목록" },
       { src: "/projects/gachi-2.webp", caption: "경매 상세와 입찰" },
       { src: "/projects/gachi-3.webp", caption: "기부 현황" },
@@ -76,7 +76,7 @@ export const projects = [
   {
     slug: "inksight",
     name: "InkSight",
-    nameKo: "로르샤흐 검사 결과지 작성 서비스",
+    subtitle: "로르샤흐 검사 결과지 작성 서비스",
     kind: "팀 프로젝트 · 4명 · 진행 중",
     period: "2026.12.07 – 진행 중",
     tone: "lilac",
@@ -92,7 +92,7 @@ export const projects = [
     ],
     stack: ["Next.js 15", "JavaScript", "Spring Boot 4", "Java 21", "FastAPI", "Python", "Claude · OpenAI API", "Apache POI", "H2 · MySQL"],
     github: "https://github.com/sesac-InkSight/InkSight",
-    shots: [
+    screenshots: [
       { src: "/projects/inksight-2.webp", caption: "검사 기록 (카드 II)" },
       { src: "/projects/inksight-1.webp", caption: "내담자 리스트" },
       { src: "/projects/inksight-3.webp", caption: "공지사항" },
@@ -198,39 +198,39 @@ export const education = [
   {
     period: "2026.09 – 2027.01",
     title: "AI Agent를 통한 풀스택 엔지니어 양성 과정",
-    org: "청년취업사관학교",
-    desc: "솔트룩스의 AI Agent를 활용한 프런트엔드·백엔드 풀스택 엔지니어 과정",
+    organization: "청년취업사관학교",
+    description: "솔트룩스의 AI Agent를 활용한 프런트엔드·백엔드 풀스택 엔지니어 과정",
     current: true,
   },
   {
     period: "2024.07 – 2024.12",
     title: "플러터 웹앱 풀스택",
-    org: "청년취업사관학교 SeSAC",
-    desc: "Flutter를 활용한 크로스플랫폼 앱 개발 과정",
+    organization: "청년취업사관학교 SeSAC",
+    description: "Flutter를 활용한 크로스플랫폼 앱 개발 과정",
   },
   {
     period: "2022.08 – 2022.12",
     title: "이노베이션 캠프",
-    org: "스파르타코딩클럽",
-    desc: "React를 활용한 웹 애플리케이션 개발 과정",
+    organization: "스파르타코딩클럽",
+    description: "React를 활용한 웹 애플리케이션 개발 과정",
   },
   {
     period: "2021.07 – 2021.12",
     title: "데이터 사이언티스트",
-    org: "멀티캠퍼스",
-    desc: "Python 빅데이터 관리와 TensorFlow 머신러닝 개발 과정",
+    organization: "멀티캠퍼스",
+    description: "Python 빅데이터 관리와 TensorFlow 머신러닝 개발 과정",
   },
   {
     period: "2019.09 – 2020.02",
     title: "디지털웹디자인",
-    org: "서울중부기술교육원",
-    desc: "Photoshop, Illustrator, Premiere Pro, After Effects로 웹 애셋을 만들고 HTML, CSS, JavaScript로 웹페이지를 개발하는 과정",
+    organization: "서울중부기술교육원",
+    description: "Photoshop, Illustrator, Premiere Pro, After Effects로 웹 애셋을 만들고 HTML, CSS, JavaScript로 웹페이지를 개발하는 과정",
   },
   {
     period: "2012.03 – 2018.02",
     title: "경희대학교 경제학과 졸업",
-    org: "학점 4.01 / 4.5",
-    desc: "4년제 학사",
+    organization: "학점 4.01 / 4.5",
+    description: "4년제 학사",
   },
 ];
 
@@ -250,37 +250,37 @@ export const award = {
   date: "2018",
   name: "우리학교 명강의 에세이 공모전 장려상",
   issuer: "경희대학교 교수학습지원센터",
-  desc: "명강의를 수강한 소감을 에세이로 써서 받은 상입니다.",
+  description: "명강의를 수강한 소감을 에세이로 써서 받은 상입니다.",
 };
 
-export const faqs = [
+export const questions = [
   {
-    q: "어떤 직무를 찾고 있나요?",
-    a: "백엔드 개발자, 프론트엔드 개발자, 웹 개발자, 앱 개발자 포지션을 찾고 있습니다.",
+    question: "어떤 직무를 찾고 있나요?",
+    answer: "백엔드 개발자, 프론트엔드 개발자, 웹 개발자, 앱 개발자 포지션을 찾고 있습니다.",
   },
   {
-    q: "어떤 형태로 일할 수 있나요?",
-    a: "정규직, 계약직, 프리랜서, 인턴 모두 가능합니다.",
+    question: "어떤 형태로 일할 수 있나요?",
+    answer: "정규직, 계약직, 프리랜서, 인턴 모두 가능합니다.",
   },
-  { q: "어디에서 일할 수 있나요?", a: "서울 전 지역에서 근무할 수 있습니다." },
-  { q: "희망 연봉은 얼마인가요?", a: "면접 후 결정하고 싶습니다." },
+  { question: "어디에서 일할 수 있나요?", answer: "서울 전 지역에서 근무할 수 있습니다." },
+  { question: "희망 연봉은 얼마인가요?", answer: "면접 후 결정하고 싶습니다." },
   {
-    q: "관심 있는 산업은 어디인가요?",
-    a: "솔루션·SI·CRM·ERP, 그리고 포털·컨텐츠·커뮤니티 분야에 관심이 있습니다.",
+    question: "관심 있는 산업은 어디인가요?",
+    answer: "솔루션·SI·CRM·ERP, 그리고 포털·컨텐츠·커뮤니티 분야에 관심이 있습니다.",
   },
   {
-    q: "작업한 코드는 어디서 볼 수 있나요?",
-    a: "GitHub(github.com/sparklaunch)에 올려 두었습니다.",
+    question: "작업한 코드는 어디서 볼 수 있나요?",
+    answer: "GitHub(github.com/sparklaunch)에 올려 두었습니다.",
   },
 ];
 
 // 페이지 곳곳의 제목, 버튼, 안내 문구
-export const ui = {
-  htmlLang: "ko",
-  metaTitle: "김진욱 | 풀스택 개발자",
-  metaDescription:
+export const interfaceText = {
+  htmlLanguage: "ko",
+  metadataTitle: "김진욱 | 풀스택 개발자",
+  metadataDescription:
     "책임감 있게 코드를 쓰는 풀스택 개발자 김진욱의 이력서. React, TypeScript, Flutter, Java, Python 경험과 교육·자격 이력.",
-  nav: [
+  navigation: [
     { href: "#projects", label: "프로젝트" },
     { href: "#career", label: "경력" },
     { href: "#skills", label: "기술" },
@@ -289,7 +289,7 @@ export const ui = {
     { href: "#certificates", label: "자격증" },
   ],
   contact: "연락하기",
-  langLabel: "언어 선택",
+  languageLabel: "언어 선택",
   menuLabel: "메뉴",
   skipLabel: "본문으로 건너뛰기",
   heroPhotoAlt: "김진욱 프로필 사진",
@@ -299,8 +299,8 @@ export const ui = {
   projectsLead: "개인 프로젝트 하나와 팀 프로젝트 둘. 아래 작은 화면을 누르면 크게 볼 수 있습니다.",
   projectStackLabel: "사용 기술",
   projectGithub: "GitHub 저장소 보기",
-  projectShotsLabel: "화면 고르기",
-  projectShotAlt: "화면",
+  projectScreenshotsLabel: "화면 고르기",
+  projectScreenshotAlt: "화면",
   careerTitle: "일해 온 곳",
   careerLead: "총 1년 8개월. 원가관리에서 시작해 웹과 앱을 만드는 일로 옮겨 왔습니다.",
   skillsTitle: "다룰 수 있는 기술",
@@ -310,17 +310,17 @@ export const ui = {
   storyTitle: ["경험으로 쓴", "자기소개"],
   storyLead: "항목을 누르면 전문을 읽을 수 있습니다.",
   storyTabsLabel: "자기소개서 항목",
-  eduTitle: ["멈추지 않고", "배워 온 기록"],
-  eduLead: "디자인, 데이터, React, Flutter를 거쳐 지금은 AI Agent 풀스택 과정을 듣고 있습니다.",
-  eduCurrent: "수강 중",
-  certTitle: "자격증과 수상",
-  certLead: "자격증 9개, 수상 1회.",
-  faqTitle: "함께 일하기 전에 궁금한 것",
-  faqLead: "희망 근무 조건을 질문과 답으로 정리했습니다.",
-  ctaTitle: "함께 만들 일을 이야기해 주세요",
-  ctaLead: "메일을 주시면 바로 답장드리겠습니다.",
-  ctaMail: "메일 보내기",
-  ctaGithub: "GitHub 보기",
+  educationTitle: ["멈추지 않고", "배워 온 기록"],
+  educationLead: "디자인, 데이터, React, Flutter를 거쳐 지금은 AI Agent 풀스택 과정을 듣고 있습니다.",
+  educationCurrent: "수강 중",
+  certificateTitle: "자격증과 수상",
+  certificateLead: "자격증 9개, 수상 1회.",
+  questionsTitle: "함께 일하기 전에 궁금한 것",
+  questionsLead: "희망 근무 조건을 질문과 답으로 정리했습니다.",
+  callToActionTitle: "함께 만들 일을 이야기해 주세요",
+  callToActionLead: "메일을 주시면 바로 답장드리겠습니다.",
+  callToActionMail: "메일 보내기",
+  callToActionGithub: "GitHub 보기",
   writingAlt: "의자에 앉아 노트에 메모하는 김진욱",
   footerLinks: "바로가기",
   footerContact: "연락처",

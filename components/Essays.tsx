@@ -14,42 +14,42 @@ export default function Essays({ essays, label }: { essays: Content["essays"]; l
         role="tablist"
         aria-label={label}
         aria-orientation="vertical"
-        onKeyDown={(e) => onTabListKeyDown(e, active, essays.length, setActive)}
+        onKeyDown={(event) => onTabListKeyDown(event, active, essays.length, setActive)}
       >
-        {essays.map((e, i) => (
+        {essays.map((essay, index) => (
           <button
-            key={e.key}
+            key={essay.key}
             role="tab"
-            id={`tab-${e.key}`}
-            aria-selected={i === active}
-            tabIndex={i === active ? 0 : -1}
-            aria-controls={`panel-${e.key}`}
+            id={`tab-${essay.key}`}
+            aria-selected={index === active}
+            tabIndex={index === active ? 0 : -1}
+            aria-controls={`panel-${essay.key}`}
             className="essay-tab"
-            onClick={() => setActive(i)}
+            onClick={() => setActive(index)}
           >
-            <span className="essay-tab-name">{e.tab}</span>
-            <span className="essay-tab-title">{e.title}</span>
+            <span className="essay-tab-name">{essay.tab}</span>
+            <span className="essay-tab-title">{essay.title}</span>
           </button>
         ))}
       </div>
 
       {/* 모든 패널을 한 칸에 겹쳐 두어, 탭을 바꿔도 가장 긴 글의 높이가 유지되고 아래 섹션이 움직이지 않습니다 */}
       <div className="essay-panels">
-        {essays.map((e, i) => (
+        {essays.map((essay, index) => (
           <div
-            key={e.key}
-            className={`essay-panel tone-${e.tone}`}
+            key={essay.key}
+            className={`essay-panel tone-${essay.tone}`}
             role="tabpanel"
-            id={`panel-${e.key}`}
-            aria-labelledby={`tab-${e.key}`}
+            id={`panel-${essay.key}`}
+            aria-labelledby={`tab-${essay.key}`}
             tabIndex={0}
-            data-active={i === active || undefined}
+            data-active={index === active || undefined}
           >
             <div className="essay-stat">
-              <strong>{e.stat}</strong>
-              <span>{e.statNote}</span>
+              <strong>{essay.stat}</strong>
+              <span>{essay.statNote}</span>
             </div>
-            <p className="essay-body">{e.body}</p>
+            <p className="essay-body">{essay.body}</p>
           </div>
         ))}
       </div>

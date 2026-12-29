@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Document from "@/components/Document";
-import { ui } from "@/data/resume";
+import { interfaceText } from "@/data/resume";
 
-export const metadata: Metadata = { title: ui.metaTitle, description: ui.metaDescription };
+export const metadata: Metadata = { title: interfaceText.metadataTitle, description: interfaceText.metadataDescription };
 
 export default function KoLayout({ children }: { children: React.ReactNode }) {
-  return <Document lang={ui.htmlLang}>{children}</Document>;
+  return <Document language={interfaceText.htmlLanguage}>{children}</Document>;
 }

@@ -25,7 +25,7 @@ npm run build    # out/ 폴더에 정적 사이트 생성
 ## 구조
 - `app/(ko)/`, `app/(en)/en/` 언어별 페이지와 레이아웃 (`<html lang>`이 언어마다 다름)
 - `components/ResumePage.tsx` 두 언어가 함께 쓰는 페이지 본문
-- `components/LangSwitch.tsx` 헤더의 언어 선택 메뉴
+- `components/LanguageSwitch.tsx` 헤더의 언어 선택 메뉴
 - `app/globals.css` 디자인 토큰과 스타일
 - `components/CardFan.tsx` 히어로의 카드 팬
 - `components/Essays.tsx` 자기소개서 탭 (클라이언트 컴포넌트)

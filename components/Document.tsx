@@ -4,9 +4,9 @@ import "@/app/globals.css";
 const SITE = "https://resume-virid-tau.vercel.app";
 
 // 두 언어의 루트 레이아웃이 함께 쓰는 <html> 뼈대
-export default function Document({ lang, children }: { lang: string; children: React.ReactNode }) {
+export default function Document({ language, children }: { language: string; children: React.ReactNode }) {
   return (
-    <html lang={lang}>
+    <html lang={language}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

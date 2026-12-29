@@ -1,37 +1,37 @@
 import CardFan from "@/components/CardFan";
 import Essays from "@/components/Essays";
-import LangSwitch from "@/components/LangSwitch";
-import NavMenu from "@/components/NavMenu";
+import LanguageSwitch from "@/components/LanguageSwitch";
+import NavigationMenu from "@/components/NavigationMenu";
 import Projects from "@/components/Projects";
-import { getContent, type Lang } from "@/data/content";
+import { getContent, type Language } from "@/data/content";
 
 // 한국어(/)와 영어(/en) 페이지가 함께 쓰는 본문. 글은 data/resume.ts, data/resume.en.ts에 있습니다.
-export default function ResumePage({ lang }: { lang: Lang }) {
-  const c = getContent(lang);
-  const { profile, ui } = c;
+export default function ResumePage({ language }: { language: Language }) {
+  const content = getContent(language);
+  const { profile, interfaceText } = content;
 
   return (
     <>
       <a className="skip-link" href="#top">
-        {ui.skipLabel}
+        {interfaceText.skipLabel}
       </a>
-      <header className="nav-wrap">
-        <nav className="nav">
-          <a href="#top" className="nav-logo">
-            <span className="nav-mark" aria-hidden />
+      <header className="navigation-wrap">
+        <nav className="navigation">
+          <a href="#top" className="navigation-logo">
+            <span className="navigation-mark" aria-hidden />
             {profile.name}
           </a>
-          <ul className="nav-links">
-            {ui.nav.map((n) => (
-              <li key={n.href}>
-                <a href={n.href}>{n.label}</a>
+          <ul className="navigation-links">
+            {interfaceText.navigation.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{item.label}</a>
               </li>
             ))}
           </ul>
-          <NavMenu current={lang} ui={ui} />
-          <LangSwitch current={lang} label={ui.langLabel} />
-          <a className="btn btn-dark btn-sm nav-cta" href={`mailto:${profile.email}`}>
-            {ui.contact}
+          <NavigationMenu current={language} interfaceText={interfaceText} />
+          <LanguageSwitch current={language} label={interfaceText.languageLabel} />
+          <a className="button button-dark button-small navigation-call-to-action" href={`mailto:${profile.email}`}>
+            {interfaceText.contact}
           </a>
         </nav>
       </header>
@@ -40,14 +40,14 @@ export default function ResumePage({ lang }: { lang: Lang }) {
         {/* 히어로 */}
         <section className="hero">
           <div className="hero-sky" aria-hidden />
-          <CardFan c={c} />
+          <CardFan content={content} />
           <div className="contact-bar">
-            <p className="contact-label">{ui.contactLabel}</p>
+            <p className="contact-label">{interfaceText.contactLabel}</p>
             <div className="contact-row">
               <span className="chip">{profile.role}</span>
               <span className="chip">{profile.location}</span>
-              <span className="chip">{ui.experienceChip}</span>
-              <a className="btn btn-dark btn-sm contact-cta" href={`mailto:${profile.email}`}>
+              <span className="chip">{interfaceText.experienceChip}</span>
+              <a className="button button-dark button-small contact-call-to-action" href={`mailto:${profile.email}`}>
                 {profile.email}
               </a>
             </div>
@@ -59,27 +59,27 @@ export default function ResumePage({ lang }: { lang: Lang }) {
         {/* 프로젝트 */}
         <section className="section section-wide" id="projects">
           <div className="section-head">
-            <h2>{ui.projectsTitle}</h2>
-            <p>{ui.projectsLead}</p>
+            <h2>{interfaceText.projectsTitle}</h2>
+            <p>{interfaceText.projectsLead}</p>
           </div>
-          <Projects projects={c.projects} ui={ui} />
+          <Projects projects={content.projects} interfaceText={interfaceText} />
         </section>
 
         {/* 경력 */}
         <section className="section" id="career">
           <div className="section-head">
-            <h2>{ui.careerTitle}</h2>
-            <p>{ui.careerLead}</p>
+            <h2>{interfaceText.careerTitle}</h2>
+            <p>{interfaceText.careerLead}</p>
           </div>
           <ol className="career-grid">
-            {c.careers.map((job) => (
+            {content.careers.map((job) => (
               <li className="career-card" key={job.company}>
                 <div className="career-visual">
                   <span className="career-period">{job.period}</span>
                   <div className="career-chips">
-                    {[...job.stack, ...job.tags].map((t) => (
-                      <span className="chip chip-soft" key={t}>
-                        {t}
+                    {[...job.stack, ...job.tags].map((tag) => (
+                      <span className="chip chip-soft" key={tag}>
+                        {tag}
                       </span>
                     ))}
                   </div>
@@ -97,19 +97,19 @@ export default function ResumePage({ lang }: { lang: Lang }) {
         {/* 기술 */}
         <section className="section" id="skills">
           <div className="section-head">
-            <h2>{ui.skillsTitle}</h2>
-            <p>{ui.skillsLead}</p>
+            <h2>{interfaceText.skillsTitle}</h2>
+            <p>{interfaceText.skillsLead}</p>
           </div>
           <div className="skill-grid">
-            {c.skills.map((s, i) => (
-              <div className={`skill-card skill-${i}`} key={s.group}>
+            {content.skills.map((skill, index) => (
+              <div className={`skill-card skill-${index}`} key={skill.group}>
                 <div className="skill-head">
-                  <h3>{s.group}</h3>
-                  <p>{s.note}</p>
+                  <h3>{skill.group}</h3>
+                  <p>{skill.note}</p>
                 </div>
                 <ul className="skill-items">
-                  {s.items.map((it) => (
-                    <li key={it}>{it}</li>
+                  {skill.items.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
@@ -122,18 +122,18 @@ export default function ResumePage({ lang }: { lang: Lang }) {
           <div className="quote-figure">
             <img
               src="/profile-seated.webp"
-              alt={ui.seatedAlt}
+              alt={interfaceText.seatedAlt}
               width={423}
               height={838}
               loading="lazy"
             />
           </div>
           <div className="quote-body">
-            <p className="quote-text">{ui.quote}</p>
+            <p className="quote-text">{interfaceText.quote}</p>
             <ul className="quote-values">
-              {c.values.map((v, i) => (
-                <li key={v} style={{ "--n": i } as React.CSSProperties}>
-                  {v}
+              {content.values.map((value, index) => (
+                <li key={value} style={{ "--index": index } as React.CSSProperties}>
+                  {value}
                 </li>
               ))}
             </ul>
@@ -144,13 +144,13 @@ export default function ResumePage({ lang }: { lang: Lang }) {
         <section className="section" id="story">
           <div className="section-head section-head-split">
             <h2>
-              {ui.storyTitle[0]}
+              {interfaceText.storyTitle[0]}
               <br />
-              {ui.storyTitle[1]}
+              {interfaceText.storyTitle[1]}
             </h2>
-            <p>{ui.storyLead}</p>
+            <p>{interfaceText.storyLead}</p>
           </div>
-          <Essays essays={c.essays} label={ui.storyTabsLabel} />
+          <Essays essays={content.essays} label={interfaceText.storyTabsLabel} />
         </section>
 
         {/* 교육 */}
@@ -158,23 +158,23 @@ export default function ResumePage({ lang }: { lang: Lang }) {
           <div className="dark-inner">
             <div className="section-head section-head-split">
               <h2>
-                {ui.eduTitle[0]}
+                {interfaceText.educationTitle[0]}
                 <br />
-                {ui.eduTitle[1]}
+                {interfaceText.educationTitle[1]}
               </h2>
-              <p>{ui.eduLead}</p>
+              <p>{interfaceText.educationLead}</p>
             </div>
-            <ol className="edu-list">
-              {c.education.map((e) => (
-                <li className={`edu-item${e.current ? " edu-current" : ""}`} key={e.title}>
-                  <span className="edu-period">{e.period}</span>
-                  <div className="edu-body">
+            <ol className="education-list">
+              {content.education.map((entry) => (
+                <li className={`education-item${entry.current ? " education-current" : ""}`} key={entry.title}>
+                  <span className="education-period">{entry.period}</span>
+                  <div className="education-body">
                     <h3>
-                      {e.title}
-                      {e.current && <span className="edu-badge">{ui.eduCurrent}</span>}
+                      {entry.title}
+                      {entry.current && <span className="education-badge">{interfaceText.educationCurrent}</span>}
                     </h3>
-                    <p className="edu-org">{e.org}</p>
-                    <p className="edu-desc">{e.desc}</p>
+                    <p className="education-organization">{entry.organization}</p>
+                    <p className="education-description">{entry.description}</p>
                   </div>
                 </li>
               ))}
@@ -185,50 +185,50 @@ export default function ResumePage({ lang }: { lang: Lang }) {
         {/* 자격증 */}
         <section className="section" id="certificates">
           <div className="section-head">
-            <h2>{ui.certTitle}</h2>
-            <p>{ui.certLead}</p>
+            <h2>{interfaceText.certificateTitle}</h2>
+            <p>{interfaceText.certificateLead}</p>
           </div>
-          <div className="cert-grid">
-            <article className="cert-award">
-              <span className="cert-date">{c.award.date}</span>
-              <h3>{c.award.name}</h3>
-              <p className="cert-issuer">{c.award.issuer}</p>
-              <p>{c.award.desc}</p>
+          <div className="certificate-grid">
+            <article className="certificate-award">
+              <span className="certificate-date">{content.award.date}</span>
+              <h3>{content.award.name}</h3>
+              <p className="certificate-issuer">{content.award.issuer}</p>
+              <p>{content.award.description}</p>
             </article>
-            {c.certificates.map((cert) => (
-              <article className="cert-card" key={cert.name}>
-                <span className="cert-date">{cert.date}</span>
-                <h3>{cert.name}</h3>
-                <p className="cert-issuer">{cert.issuer}</p>
+            {content.certificates.map((certificate) => (
+              <article className="certificate-card" key={certificate.name}>
+                <span className="certificate-date">{certificate.date}</span>
+                <h3>{certificate.name}</h3>
+                <p className="certificate-issuer">{certificate.issuer}</p>
               </article>
             ))}
           </div>
         </section>
 
         {/* 근무 조건 */}
-        <section className="section section-narrow" id="faq">
+        <section className="section section-narrow" id="questions">
           <div className="section-head">
-            <h2>{ui.faqTitle}</h2>
-            <p>{ui.faqLead}</p>
+            <h2>{interfaceText.questionsTitle}</h2>
+            <p>{interfaceText.questionsLead}</p>
           </div>
-          <div className="faq-stack">
-            <div className="faq">
-              {c.faqs.map((f, i) => (
-                <details key={f.q} name="faq" open={i === 0}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
+          <div className="questions-stack">
+            <div className="questions">
+              {content.questions.map((item, index) => (
+                <details key={item.question} name="questions" open={index === 0}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
                 </details>
               ))}
             </div>
             {/* 보이지 않는 복사본: 닫힌 목록 + 모든 답을 한 칸에 겹친 것. 가장 긴 답을 펼친 높이를 확보해 아래 섹션이 움직이지 않게 합니다. */}
-            <div className="faq faq-ghost" aria-hidden>
-              {c.faqs.map((f, i) => (
-                <details key={f.q} open={i === 0}>
-                  <summary>{f.q}</summary>
-                  {i === 0 && (
-                    <div className="faq-answers">
-                      {c.faqs.map((x) => (
-                        <p key={x.q}>{x.a}</p>
+            <div className="questions questions-ghost" aria-hidden>
+              {content.questions.map((item, index) => (
+                <details key={item.question} open={index === 0}>
+                  <summary>{item.question}</summary>
+                  {index === 0 && (
+                    <div className="questions-answers">
+                      {content.questions.map((other) => (
+                        <p key={other.question}>{other.answer}</p>
                       ))}
                     </div>
                   )}
@@ -239,42 +239,42 @@ export default function ResumePage({ lang }: { lang: Lang }) {
         </section>
 
         {/* 마무리 */}
-        <section className="cta">
-          <h2>{ui.ctaTitle}</h2>
-          <p>{ui.ctaLead}</p>
-          <div className="cta-row">
-            <a className="btn btn-dark" href={`mailto:${profile.email}`}>
-              {ui.ctaMail}
+        <section className="call-to-action">
+          <h2>{interfaceText.callToActionTitle}</h2>
+          <p>{interfaceText.callToActionLead}</p>
+          <div className="call-to-action-row">
+            <a className="button button-dark" href={`mailto:${profile.email}`}>
+              {interfaceText.callToActionMail}
             </a>
-            <a className="btn btn-light" href={profile.github} target="_blank" rel="noreferrer">
-              {ui.ctaGithub}
+            <a className="button button-light" href={profile.github} target="_blank" rel="noreferrer">
+              {interfaceText.callToActionGithub}
             </a>
           </div>
-          <CardFan c={c} small />
+          <CardFan content={content} small />
         </section>
       </main>
 
       <footer className="footer">
         <div className="footer-card">
           <div className="footer-brand">
-            <p className="nav-logo">
-              <span className="nav-mark" aria-hidden />
+            <p className="navigation-logo">
+              <span className="navigation-mark" aria-hidden />
               {profile.name}
             </p>
             <p>{profile.role} · {profile.location}</p>
           </div>
-          <div className="footer-col">
-            <h3>{ui.footerLinks}</h3>
+          <div className="footer-column">
+            <h3>{interfaceText.footerLinks}</h3>
             <ul>
-              {ui.nav.map((n) => (
-                <li key={n.href}>
-                  <a href={n.href}>{n.label}</a>
+              {interfaceText.navigation.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href}>{item.label}</a>
                 </li>
               ))}
             </ul>
           </div>
-          <div className="footer-col">
-            <h3>{ui.footerContact}</h3>
+          <div className="footer-column">
+            <h3>{interfaceText.footerContact}</h3>
             <ul>
               <li>
                 <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -287,7 +287,7 @@ export default function ResumePage({ lang }: { lang: Lang }) {
             </ul>
           </div>
         </div>
-        <p className="footer-note">{ui.footerNote}</p>
+        <p className="footer-note">{interfaceText.footerNote}</p>
       </footer>
     </>
   );

@@ -1,5 +1,5 @@
 import ResumePage from "@/components/ResumePage";
 
 export default function Page() {
-  return <ResumePage lang="ko" />;
+  return <ResumePage language="ko" />;
 }

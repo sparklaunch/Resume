@@ -27,7 +27,7 @@ export const projects = [
   {
     slug: "el-camino",
     name: "El Camino",
-    nameKo: "Restaurant ordering kiosk",
+    subtitle: "Restaurant ordering kiosk",
     kind: "Personal project",
     period: "Sep 29 – Oct 1, 2026",
     tone: "apricot",
@@ -42,7 +42,7 @@ export const projects = [
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "TanStack Query", "Zustand", "CSS Modules", "json-server"],
     github: "https://github.com/sparklaunch/El-Camino",
-    shots: [
+    screenshots: [
       { src: "/projects/el-camino-2.webp", caption: "Menu and order list" },
       { src: "/projects/el-camino-3.webp", caption: "Dish details" },
       { src: "/projects/el-camino-1.webp", caption: "Language and order type" },
@@ -51,7 +51,7 @@ export const projects = [
   {
     slug: "gachi",
     name: "Gachi-itda",
-    nameKo: "Charity Auction",
+    subtitle: "Charity Auction",
     kind: "Team project · 4 people",
     period: "Nov 10 – Nov 26, 2026",
     tone: "sky",
@@ -66,7 +66,7 @@ export const projects = [
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Spring Boot 4", "Java 21", "Spring Security · JWT", "JPA · QueryDSL", "Flyway", "MySQL"],
     github: "https://github.com/SeSAC-Charity-Auction/Charity-Auction",
-    shots: [
+    screenshots: [
       { src: "/projects/gachi-1.webp", caption: "Auction listings" },
       { src: "/projects/gachi-2.webp", caption: "Auction details and bidding" },
       { src: "/projects/gachi-3.webp", caption: "Donation overview" },
@@ -75,7 +75,7 @@ export const projects = [
   {
     slug: "inksight",
     name: "InkSight",
-    nameKo: "Rorschach report writing service",
+    subtitle: "Rorschach report writing service",
     kind: "Team project · 4 people · in progress",
     period: "Dec 7, 2026 – present",
     tone: "lilac",
@@ -91,7 +91,7 @@ export const projects = [
     ],
     stack: ["Next.js 15", "JavaScript", "Spring Boot 4", "Java 21", "FastAPI", "Python", "Claude · OpenAI API", "Apache POI", "H2 · MySQL"],
     github: "https://github.com/sesac-InkSight/InkSight",
-    shots: [
+    screenshots: [
       { src: "/projects/inksight-2.webp", caption: "Recording a test (card II)" },
       { src: "/projects/inksight-1.webp", caption: "Client list" },
       { src: "/projects/inksight-3.webp", caption: "Announcements" },
@@ -197,39 +197,39 @@ export const education = [
   {
     period: "Sep 2026 – Jan 2027",
     title: "Full-Stack Engineer Program with AI Agents",
-    org: "SeSAC (Seoul Youth Job Academy)",
-    desc: "A frontend and backend full-stack engineering program using Saltlux's AI agents",
+    organization: "SeSAC (Seoul Youth Job Academy)",
+    description: "A frontend and backend full-stack engineering program using Saltlux's AI agents",
     current: true,
   },
   {
     period: "Jul 2024 – Dec 2024",
     title: "Flutter Web & App Full-Stack",
-    org: "SeSAC (Seoul Youth Job Academy)",
-    desc: "Cross-platform app development with Flutter",
+    organization: "SeSAC (Seoul Youth Job Academy)",
+    description: "Cross-platform app development with Flutter",
   },
   {
     period: "Aug 2022 – Dec 2022",
     title: "Innovation Camp",
-    org: "Sparta Coding Club",
-    desc: "Web application development with React",
+    organization: "Sparta Coding Club",
+    description: "Web application development with React",
   },
   {
     period: "Jul 2021 – Dec 2021",
     title: "Data Scientist",
-    org: "Multicampus",
-    desc: "Big data management with Python and machine learning with TensorFlow",
+    organization: "Multicampus",
+    description: "Big data management with Python and machine learning with TensorFlow",
   },
   {
     period: "Sep 2019 – Feb 2020",
     title: "Digital Web Design",
-    org: "Seoul Jungbu Technical Training Institute",
-    desc: "Creating web assets with Photoshop, Illustrator, Premiere Pro, and After Effects, and building web pages with HTML, CSS, and JavaScript",
+    organization: "Seoul Jungbu Technical Training Institute",
+    description: "Creating web assets with Photoshop, Illustrator, Premiere Pro, and After Effects, and building web pages with HTML, CSS, and JavaScript",
   },
   {
     period: "Mar 2012 – Feb 2018",
     title: "B.A. in Economics, Kyung Hee University",
-    org: "GPA 4.01 / 4.5",
-    desc: "Four-year bachelor's degree",
+    organization: "GPA 4.01 / 4.5",
+    description: "Four-year bachelor's degree",
   },
 ];
 
@@ -249,36 +249,36 @@ export const award = {
   date: "2018",
   name: "Honorable Mention, Best Lecture Essay Contest",
   issuer: "Kyung Hee University Center for Teaching and Learning",
-  desc: "Awarded for an essay about a lecture I took that left a strong impression.",
+  description: "Awarded for an essay about a lecture I took that left a strong impression.",
 };
 
-export const faqs = [
+export const questions = [
   {
-    q: "What roles are you looking for?",
-    a: "Backend, frontend, web, and app developer positions.",
+    question: "What roles are you looking for?",
+    answer: "Backend, frontend, web, and app developer positions.",
   },
   {
-    q: "What types of employment work for you?",
-    a: "Full-time, contract, freelance, and internship positions all work for me.",
+    question: "What types of employment work for you?",
+    answer: "Full-time, contract, freelance, and internship positions all work for me.",
   },
-  { q: "Where can you work?", a: "Anywhere in Seoul." },
-  { q: "What salary are you expecting?", a: "I'd like to discuss it after the interview." },
+  { question: "Where can you work?", answer: "Anywhere in Seoul." },
+  { question: "What salary are you expecting?", answer: "I'd like to discuss it after the interview." },
   {
-    q: "Which industries interest you?",
-    a: "Solutions, SI, CRM, and ERP, as well as portals, content, and online communities.",
+    question: "Which industries interest you?",
+    answer: "Solutions, SI, CRM, and ERP, as well as portals, content, and online communities.",
   },
   {
-    q: "Where can I see your code?",
-    a: "On GitHub at github.com/sparklaunch.",
+    question: "Where can I see your code?",
+    answer: "On GitHub at github.com/sparklaunch.",
   },
 ];
 
-export const ui = {
-  htmlLang: "en-US",
-  metaTitle: "Jinwook Kim | Full-stack developer",
-  metaDescription:
+export const interfaceText = {
+  htmlLanguage: "en-US",
+  metadataTitle: "Jinwook Kim | Full-stack developer",
+  metadataDescription:
     "Resume of Jinwook Kim, a full-stack developer who takes ownership of his code. Experience with React, TypeScript, Flutter, Java, and Python, plus training and certifications.",
-  nav: [
+  navigation: [
     { href: "#projects", label: "Projects" },
     { href: "#career", label: "Experience" },
     { href: "#skills", label: "Skills" },
@@ -287,7 +287,7 @@ export const ui = {
     { href: "#certificates", label: "Certifications" },
   ],
   contact: "Get in touch",
-  langLabel: "Choose language",
+  languageLabel: "Choose language",
   menuLabel: "Menu",
   skipLabel: "Skip to content",
   heroPhotoAlt: "Portrait of Jinwook Kim",
@@ -297,8 +297,8 @@ export const ui = {
   projectsLead: "One personal project and two team projects. Select a thumbnail to see it larger.",
   projectStackLabel: "Tech stack",
   projectGithub: "View on GitHub",
-  projectShotsLabel: "Choose a screen",
-  projectShotAlt: "screen",
+  projectScreenshotsLabel: "Choose a screen",
+  projectScreenshotAlt: "screen",
   careerTitle: "Where I've worked",
   careerLead: "1 year and 8 months in total, moving from cost management to building web and mobile apps.",
   skillsTitle: "Skills",
@@ -308,17 +308,17 @@ export const ui = {
   storyTitle: ["About me,", "in my own words"],
   storyLead: "Select a topic to read the full text.",
   storyTabsLabel: "Personal statement topics",
-  eduTitle: ["Always", "learning"],
-  eduLead: "From design and data to React and Flutter. I'm now in a full-stack program built around AI agents.",
-  eduCurrent: "In progress",
-  certTitle: "Certifications & awards",
-  certLead: "9 certifications and 1 award.",
-  faqTitle: "Before we work together",
-  faqLead: "My preferred working conditions, as questions and answers.",
-  ctaTitle: "Let's talk about what we could build",
-  ctaLead: "Send me an email and I'll get back to you right away.",
-  ctaMail: "Send an email",
-  ctaGithub: "View GitHub",
+  educationTitle: ["Always", "learning"],
+  educationLead: "From design and data to React and Flutter. I'm now in a full-stack program built around AI agents.",
+  educationCurrent: "In progress",
+  certificateTitle: "Certifications & awards",
+  certificateLead: "9 certifications and 1 award.",
+  questionsTitle: "Before we work together",
+  questionsLead: "My preferred working conditions, as questions and answers.",
+  callToActionTitle: "Let's talk about what we could build",
+  callToActionLead: "Send me an email and I'll get back to you right away.",
+  callToActionMail: "Send an email",
+  callToActionGithub: "View GitHub",
   writingAlt: "Jinwook Kim seated in a chair, writing in a notebook",
   footerLinks: "Sections",
   footerContact: "Contact",
