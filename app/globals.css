@@ -116,9 +116,8 @@ p, li, summary { text-wrap: pretty; }
   background: linear-gradient(135deg, var(--peach-deep), var(--blush-deep) 50%, var(--sky-deep));
 }
 .nav-links { display: flex; gap: 4px; margin-left: auto; }
-.nav-links a { display: block; padding: 8px 12px; border-radius: 999px; font-size: 14px; color: var(--muted); }
+.nav-links a { display: block; padding: 8px 12px; border-radius: 999px; font-size: 14px; color: var(--muted); white-space: nowrap; }
 .nav-links a:hover { color: var(--ink); background: rgba(255, 255, 255, .8); }
-.nav-links a { white-space: nowrap; }
 
 /* 펼침 메뉴 (언어 선택, 좁은 화면의 섹션 메뉴) */
 .drop { position: relative; flex: none; }
@@ -353,7 +352,7 @@ p, li, summary { text-wrap: pretty; }
   max-width: 1120px; margin: 0 auto; padding: 40px 20px 110px;
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center;
 }
-.quote-figure { position: relative; isolation: isolate; height: 620px; display: flex; justify-content: center; align-items: flex-end; }
+.quote-figure { height: 620px; display: flex; justify-content: center; align-items: flex-end; }
 .quote-figure img {
   height: 100%; width: auto; max-width: none;
   mask-image: linear-gradient(#000 88%, transparent); -webkit-mask-image: linear-gradient(#000 88%, transparent);
