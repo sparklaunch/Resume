@@ -5,10 +5,9 @@
 
   const untyped = new Highlight();
   CSS.highlights.set("untyped", untyped);
+  const DURATION = 400; // 화면에 들어온 글이 다 채워지기까지 걸리는 시간(ms). 작을수록 빠릅니다
   const byElement = new Map();
-  const queue = [];
-  let left = 0; // 대기 중인 글자 수
-  let running = false;
+  const active = new Set();
 
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node; (node = walker.nextNode()); ) {
@@ -18,43 +17,32 @@
     range.selectNodeContents(node);
     untyped.add(range);
     if (!byElement.has(el)) byElement.set(el, []);
-    byElement.get(el).push({ el, node, range });
+    byElement.get(el).push({ node, range });
   }
 
-  function type() {
-    // 밀린 글이 많을수록 빨리 칩니다
-    let step = Math.max(1, Math.ceil(left / 150));
-    while (step > 0 && queue.length) {
-      const { el, node, range } = queue[0];
-      const start = range.startOffset;
-      // 숨겨진 글(다른 탭 등)은 시간을 쓰지 않고 바로 보여 줍니다
-      const hidden = !(el.checkVisibility?.({ visibilityProperty: true }) ?? true);
-      const next = hidden ? node.length : Math.min(node.length, start + step);
+  // 화면에 들어온 글은 동시에, 각자 처음부터 끝까지 한 자씩 채웁니다
+  function type(now) {
+    for (const item of active) {
+      const { node, range } = item;
+      item.began ??= now;
+      const next = Math.min(node.length, Math.ceil(((now - item.began) / DURATION) * node.length));
       range.setStart(node, Math.min(next, range.endOffset));
-      left -= next - start;
-      if (!hidden) step -= next - start;
       if (next >= node.length) {
         untyped.delete(range);
-        queue.shift();
+        active.delete(item);
       }
     }
-    running = queue.length > 0;
-    if (running) requestAnimationFrame(type);
+    if (active.size) requestAnimationFrame(type);
   }
 
   const observer = new IntersectionObserver((entries) => {
+    const idle = !active.size;
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
-      for (const item of byElement.get(target)) {
-        queue.push(item);
-        left += item.node.length;
-      }
+      for (const item of byElement.get(target)) active.add(item);
     }
-    if (!running && queue.length) {
-      running = true;
-      requestAnimationFrame(type);
-    }
+    if (idle && active.size) requestAnimationFrame(type);
   });
   byElement.forEach((_, el) => observer.observe(el));
 })();
