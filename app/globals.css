@@ -235,10 +235,10 @@ p, li, summary { text-wrap: pretty; }
 
 /* 히어로: 인물 컷아웃 + 뒤로 원호(가운데가 높음)를 그리며 펼친 카드 */
 .fan-hero { height: 600px; margin-top: 60px; }
-.fan-hero .fan-card:nth-child(1) { transform: translate(-370px, 45px) rotate(-35deg); }
-.fan-hero .fan-card:nth-child(2) { transform: translate(-212px, -70px) rotate(-19deg); }
-.fan-hero .fan-card:nth-child(3) { transform: translate(212px, -70px) rotate(19deg); }
-.fan-hero .fan-card:nth-child(4) { transform: translate(370px, 45px) rotate(35deg); }
+.fan-hero .fan-card:nth-child(1) { transform: translate(-380px, 95px) rotate(-24deg); }
+.fan-hero .fan-card:nth-child(2) { transform: translate(-212px, 35px) rotate(-12deg); }
+.fan-hero .fan-card:nth-child(3) { transform: translate(212px, 35px) rotate(12deg); }
+.fan-hero .fan-card:nth-child(4) { transform: translate(380px, 95px) rotate(24deg); }
 .hero-person {
   position: absolute; left: 50%; bottom: 0; z-index: 5; width: 380px; height: auto;
   transform: translateX(-50%);
