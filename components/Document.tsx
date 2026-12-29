@@ -22,7 +22,11 @@ export default function Document({ lang, children }: { lang: string; children: R
         <link rel="alternate" hrefLang="ko" href={`${SITE}/`} />
         <link rel="alternate" hrefLang="en-US" href={`${SITE}/en`} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* 글자를 한 자씩 보여 주는 효과. 첫 화면이 그려지기 전에 실행되도록 defer 없이 본문 뒤에 둡니다 */}
+        <script src="/typing.js" />
+      </body>
     </html>
   );
 }
